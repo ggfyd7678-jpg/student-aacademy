@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="كورس HTML شامل من الصفر حتى المستوى المتقدم">
+    <title>كورس HTML | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="html-course.css">
+    <script src="html-course.js" defer></script>
+    <script src="progress.js" defer></script>
+</head>
+
+<body>
+
+<header class="top">
+    <a href="index.html">العودة للأكاديمية ←</a>
+    <h1>تعلم HTML من الصفر حتى الاحتراف</h1>
+    <p>تعلم بناء صفحات ومواقع الويب خطوة بخطوة</p>
+</header>
+
+<nav class="course-nav">
+    <a href="#lesson1">المقدمة</a>
+    <a href="#lesson2">النصوص</a>
+    <a href="#lesson3">الروابط والصور</a>
+    <a href="#lesson4">القوائم والجداول</a>
+    <a href="#lesson5">النماذج</a>
+    <a href="#lesson6">الخصائص</a>
+    <a href="#lesson7">الوسائط</a>
+    <a href="#lesson8">العناصر الدلالية</a>
+    <a href="#lesson9">HTML متقدم</a>
+    <a href="#lesson10">SEO والوصول</a>
+    <a href="#practice">التطبيق</a>
+    <a href="#quiz">الاختبار</a>
+</nav>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>أهلاً بك في كورس HTML</h2>
+        <p>
+            HTML هي لغة بناء هيكل صفحات الويب.
+            ستتعلم في هذا الكورس كتابة الأكواد وإنشاء صفحات
+            احترافية والتعامل مع مختلف عناصر HTML.
+        </p>
+
+        <div class="progress">
+            <span>المستوى: من المبتدئ إلى المتقدم</span>
+            <span>10 وحدات تعليمية</span>
+        </div>
+    </section>
+
+    <section class="lesson" id="lesson1">
+        <h2>الدرس الأول: مقدمة في HTML</h2>
+
+        <h3>ما هي HTML؟</h3>
+        <p>
+            HTML اختصار HyperText Markup Language،
+            وهي لغة ترميز تُستخدم لبناء هيكل صفحات الإنترنت.
+        </p>
+
+        <h3>هل HTML لغة برمجة؟</h3>
+        <p>
+            لا، HTML ليست لغة برمجة بالمعنى التقليدي،
+            بل لغة ترميز تحدد محتويات الصفحة وتنظيمها.
+        </p>
+
+        <h3>أول صفحة HTML</h3>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;أهلاً بالعالم&lt;/h1&gt;
+    &lt;p&gt;أنا أتعلم HTML&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>شرح أجزاء الصفحة</h3>
+        <ul>
+            <li>DOCTYPE: يحدد استخدام HTML5.</li>
+            <li>html: العنصر الأساسي للصفحة.</li>
+            <li>head: يحتوي معلومات الصفحة.</li>
+            <li>meta: يحدد بيانات إضافية.</li>
+            <li>title: عنوان تبويب المتصفح.</li>
+            <li>body: المحتوى الظاهر للزائر.</li>
+        </ul>
+    </section>
+
+    <section class="lesson" id="lesson2">
+        <h2>الدرس الثاني: النصوص والعناوين</h2>
+
+        <h3>العناوين</h3>
+        <p>توجد ستة مستويات للعناوين من h1 إلى h6.</p>
+
+        <pre><code>&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+&lt;h2&gt;عنوان فرعي&lt;/h2&gt;
+&lt;h3&gt;عنوان أصغر&lt;/h3&gt;
+&lt;h4&gt;عنوان المستوى الرابع&lt;/h4&gt;
+&lt;h5&gt;عنوان المستوى الخامس&lt;/h5&gt;
+&lt;h6&gt;عنوان المستوى السادس&lt;/h6&gt;</code></pre>
+
+        <h3>الفقرات</h3>
+        <pre><code>&lt;p&gt;هذه فقرة نصية.&lt;/p&gt;</code></pre>
+
+        <h3>تنسيق النصوص</h3>
+        <pre><code>&lt;b&gt;نص عريض&lt;/b&gt;
+&lt;strong&gt;نص مهم&lt;/strong&gt;
+&lt;i&gt;نص مائل&lt;/i&gt;
+&lt;em&gt;نص مؤكد&lt;/em&gt;
+&lt;u&gt;نص تحته خط&lt;/u&gt;
+&lt;mark&gt;نص مميز&lt;/mark&gt;
+&lt;small&gt;نص صغير&lt;/small&gt;
+&lt;del&gt;نص محذوف&lt;/del&gt;
+&lt;ins&gt;نص مضاف&lt;/ins&gt;
+&lt;sub&gt;نص سفلي&lt;/sub&gt;
+&lt;sup&gt;نص علوي&lt;/sup&gt;</code></pre>
+
+        <h3>عناصر إضافية</h3>
+        <pre><code>&lt;br&gt;
+&lt;hr&gt;
+
+&lt;blockquote&gt;
+    اقتباس طويل
+&lt;/blockquote&gt;
+
+&lt;q&gt;اقتباس قصير&lt;/q&gt;
+
+&lt;pre&gt;نص يحافظ على المسافات&lt;/pre&gt;</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson3">
+        <h2>الدرس الثالث: الروابط والصور</h2>
+
+        <h3>إنشاء رابط</h3>
+        <pre><code>&lt;a href="https://example.com"&gt;
+    افتح الموقع
+&lt;/a&gt;</code></pre>
+
+        <h3>فتح الرابط في تبويب جديد</h3>
+        <pre><code>&lt;a href="https://example.com"
+   target="_blank"
+   rel="noopener"&gt;
+   زيارة الموقع
+&lt;/a&gt;</code></pre>
+
+        <h3>رابط البريد الإلكتروني</h3>
+        <pre><code>&lt;a href="mailto:test@example.com"&gt;
+    أرسل بريدًا
+&lt;/a&gt;</code></pre>
+
+        <h3>رابط الاتصال</h3>
+        <pre><code>&lt;a href="tel:01000000000"&gt;
+    اتصل بنا
+&lt;/a&gt;</code></pre>
+
+        <h3>إضافة صورة</h3>
+        <pre><code>&lt;img src="photo.jpg"
+     alt="وصف الصورة"
+     width="300"&gt;</code></pre>
+
+        <h3>صورة داخل رابط</h3>
+        <pre><code>&lt;a href="https://example.com"&gt;
+    &lt;img src="photo.jpg" alt="صورة الموقع"&gt;
+&lt;/a&gt;</code></pre>
+
+        <h3>تنظيم ملفات المشروع</h3>
+        <pre><code>project/
+│
+├── index.html
+├── style.css
+└── img/
+    ├── photo.jpg
+    └── logo.png</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson4">
+        <h2>الدرس الرابع: القوائم والجداول</h2>
+
+        <h3>القائمة غير المرتبة</h3>
+        <pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+        <h3>القائمة المرتبة</h3>
+        <pre><code>&lt;ol&gt;
+    &lt;li&gt;افتح VS Code&lt;/li&gt;
+    &lt;li&gt;أنشئ ملف HTML&lt;/li&gt;
+    &lt;li&gt;اكتب الكود&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+        <h3>قائمة وصفية</h3>
+        <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;لغة بناء صفحات الويب&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;لغة تنسيق الصفحات&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+        <h3>إنشاء جدول</h3>
+        <pre><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;الاسم&lt;/th&gt;
+        &lt;th&gt;الدرجة&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+        &lt;td&gt;أحمد&lt;/td&gt;
+        &lt;td&gt;90&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+
+        <h3>دمج الخلايا</h3>
+        <pre><code>&lt;td colspan="2"&gt;خلية على عمودين&lt;/td&gt;
+&lt;td rowspan="2"&gt;خلية على صفين&lt;/td&gt;</code></pre>
+
+        <h3>تنظيم الجدول</h3>
+        <pre><code>&lt;table&gt;
+    &lt;caption&gt;درجات الطلاب&lt;/caption&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;الاسم&lt;/th&gt;
+            &lt;th&gt;الدرجة&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;محمد&lt;/td&gt;
+            &lt;td&gt;95&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson5">
+        <h2>الدرس الخامس: النماذج وحقول الإدخال</h2>
+
+        <p>
+            تستخدم النماذج لجمع بيانات المستخدم
+            مثل الاسم والبريد الإلكتروني وكلمات البحث.
+        </p>
+
+        <h3>حقل نصي</h3>
+        <pre><code>&lt;label for="username"&gt;اسم المستخدم&lt;/label&gt;
+&lt;input type="text" id="username"
+       placeholder="اكتب اسمك"&gt;</code></pre>
+
+        <h3>أنواع حقول الإدخال</h3>
+        <pre><code>&lt;input type="text"&gt;
+&lt;input type="password"&gt;
+&lt;input type="email"&gt;
+&lt;input type="number"&gt;
+&lt;input type="date"&gt;
+&lt;input type="time"&gt;
+&lt;input type="tel"&gt;
+&lt;input type="url"&gt;
+&lt;input type="search"&gt;
+&lt;input type="color"&gt;
+&lt;input type="range"&gt;
+&lt;input type="file"&gt;
+&lt;input type="checkbox"&gt;
+&lt;input type="radio"&gt;</code></pre>
+
+        <h3>إنشاء نموذج كامل</h3>
+        <pre><code>&lt;form action="#" method="post"&gt;
+    &lt;label for="name"&gt;الاسم&lt;/label&gt;
+    &lt;input type="text" id="name"
+           name="name" required&gt;
+
+    &lt;label for="email"&gt;البريد الإلكتروني&lt;/label&gt;
+    &lt;input type="email" id="email"
+           name="email" required&gt;
+
+    &lt;label for="password"&gt;كلمة المرور&lt;/label&gt;
+    &lt;input type="password" id="password"
+           name="password"&gt;
+
+    &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+        <h3>القوائم المنسدلة</h3>
+        <pre><code>&lt;select name="city"&gt;
+    &lt;option value="mansoura"&gt;المنصورة&lt;/option&gt;
+    &lt;option value="cairo"&gt;القاهرة&lt;/option&gt;
+    &lt;option value="tanta"&gt;طنطا&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+        <h3>مربع نص متعدد الأسطر</h3>
+        <pre><code>&lt;textarea rows="5" cols="30"&gt;
+اكتب رسالتك هنا
+&lt;/textarea&gt;</code></pre>
+
+        <h3>تجميع الحقول</h3>
+        <pre><code>&lt;fieldset&gt;
+    &lt;legend&gt;البيانات الشخصية&lt;/legend&gt;
+    &lt;label&gt;الاسم&lt;/label&gt;
+    &lt;input type="text"&gt;
+&lt;/fieldset&gt;</code></pre>
+
+        <h3>خصائص مهمة</h3>
+        <ul>
+            <li>required: يجعل الحقل مطلوبًا.</li>
+            <li>placeholder: نص إرشادي.</li>
+            <li>value: قيمة افتراضية.</li>
+            <li>name: اسم البيانات المرسلة.</li>
+            <li>min وmax: تحديد أقل وأكبر قيمة.</li>
+            <li>maxlength: تحديد أقصى عدد للأحرف.</li>
+            <li>disabled: تعطيل الحقل.</li>
+            <li>readonly: منع تعديل القيمة.</li>
+        </ul>
+    </section>
+
+    <section class="lesson" id="lesson6">
+        <h2>الدرس السادس: خصائص HTML</h2>
+
+        <p>
+            الخصائص هي معلومات إضافية نكتبها داخل العنصر
+            للتحكم في سلوكه أو تحديد بياناته.
+        </p>
+
+        <h3>خاصية id</h3>
+        <pre><code>&lt;h1 id="mainTitle"&gt;مرحباً بك&lt;/h1&gt;</code></pre>
+
+        <h3>خاصية class</h3>
+        <pre><code>&lt;p class="description"&gt;وصف الصفحة&lt;/p&gt;</code></pre>
+
+        <h3>خاصية style</h3>
+        <pre><code>&lt;p style="color: red;"&gt;نص أحمر&lt;/p&gt;</code></pre>
+
+        <h3>خاصية title</h3>
+        <pre><code>&lt;p title="معلومات إضافية"&gt;
+    مرر المؤشر هنا
+&lt;/p&gt;</code></pre>
+
+        <h3>خصائص عامة أخرى</h3>
+        <pre><code>&lt;div hidden&gt;عنصر مخفي&lt;/div&gt;
+&lt;button disabled&gt;زر معطل&lt;/button&gt;
+&lt;p dir="rtl"&gt;نص من اليمين لليسار&lt;/p&gt;
+&lt;p lang="en"&gt;Hello World&lt;/p&gt;</code></pre>
+
+        <h3>الفرق بين id وclass</h3>
+        <ul>
+            <li>id: معرف فريد للعنصر.</li>
+            <li>class: يمكن استخدامه مع عناصر كثيرة.</li>
+        </ul>
+    </section>
+
+    <section class="lesson" id="lesson7">
+        <h2>الدرس السابع: الصوت والفيديو والوسائط</h2>
+
+        <h3>إضافة فيديو</h3>
+        <pre><code>&lt;video controls width="400"&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    متصفحك لا يدعم الفيديو.
+&lt;/video&gt;</code></pre>
+
+        <h3>إضافة صوت</h3>
+        <pre><code>&lt;audio controls&gt;
+    &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+    متصفحك لا يدعم الصوت.
+&lt;/audio&gt;</code></pre>
+
+        <h3>خصائص الوسائط</h3>
+        <ul>
+            <li>controls: إظهار أدوات التشغيل.</li>
+            <li>autoplay: محاولة التشغيل تلقائيًا.</li>
+            <li>muted: كتم الصوت.</li>
+            <li>loop: إعادة التشغيل.</li>
+            <li>poster: صورة تظهر قبل تشغيل الفيديو.</li>
+            <li>width: عرض الفيديو.</li>
+        </ul>
+
+        <h3>إضافة ترجمة للفيديو</h3>
+        <pre><code>&lt;video controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+    &lt;track src="captions.vtt"
+           kind="captions"
+           srclang="ar"
+           label="العربية"&gt;
+&lt;/video&gt;</code></pre>
+
+        <h3>إضافة محتوى خارجي</h3>
+        <pre><code>&lt;iframe
+    src="https://example.com"
+    title="محتوى خارجي"
+    width="400"
+    height="250"&gt;
+&lt;/iframe&gt;</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson8">
+        <h2>الدرس الثامن: العناصر الدلالية</h2>
+
+        <p>
+            العناصر الدلالية توضح معنى كل جزء من الصفحة
+            للمتصفح ومحركات البحث والتقنيات المساعدة.
+        </p>
+
+        <h3>العناصر الأساسية</h3>
+        <pre><code>&lt;header&gt;
+    رأس الصفحة
+&lt;/header&gt;
+
+&lt;nav&gt;
+    روابط التنقل
+&lt;/nav&gt;
+
+&lt;main&gt;
+    المحتوى الرئيسي
+
+    &lt;section&gt;
+        قسم من الصفحة
+    &lt;/section&gt;
+
+    &lt;article&gt;
+        مقال مستقل
+    &lt;/article&gt;
+
+    &lt;aside&gt;
+        محتوى جانبي
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    تذييل الصفحة
+&lt;/footer&gt;</code></pre>
+
+        <h3>عناصر إضافية</h3>
+        <pre><code>&lt;figure&gt;
+    &lt;img src="photo.jpg" alt="صورة"&gt;
+    &lt;figcaption&gt;وصف الصورة&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;details&gt;
+    &lt;summary&gt;اضغط للعرض&lt;/summary&gt;
+    معلومات إضافية
+&lt;/details&gt;
+
+&lt;time datetime="2026-12-12"&gt;
+    12 ديسمبر 2026
+&lt;/time&gt;</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson9">
+        <h2>الدرس التاسع: HTML متقدم</h2>
+
+        <h3>الرموز الخاصة Entities</h3>
+        <pre><code>&amp;lt;       <
+&amp;gt;       >
+&amp;amp;      &
+&amp;nbsp;     مسافة إضافية
+&amp;copy;     ©
+&amp;reg;      ®
+&amp;euro;     €
+&amp;trade;    ™</code></pre>
+
+        <h3>إضافة أيقونة للصفحة</h3>
+        <pre><code>&lt;link rel="icon" href="icon.png"&gt;</code></pre>
+
+        <h3>بيانات الصفحة Meta</h3>
+        <pre><code>&lt;meta charset="UTF-8"&gt;
+
+&lt;meta name="viewport"
+      content="width=device-width, initial-scale=1.0"&gt;
+
+&lt;meta name="description"
+      content="وصف الموقع"&gt;
+
+&lt;meta name="author"
+      content="اسم الكاتب"&gt;</code></pre>
+
+        <h3>العناصر القابلة للفتح</h3>
+        <pre><code>&lt;details&gt;
+    &lt;summary&gt;السؤال الأول&lt;/summary&gt;
+    الإجابة تظهر هنا.
+&lt;/details&gt;</code></pre>
+
+        <h3>إضافة رسم SVG</h3>
+        <pre><code>&lt;svg width="150" height="100"&gt;
+    &lt;circle cx="50" cy="50" r="40"
+            fill="blue" /&gt;
+&lt;/svg&gt;</code></pre>
+
+        <h3>Canvas</h3>
+        <pre><code>&lt;canvas id="myCanvas"
+        width="300"
+        height="150"&gt;
+&lt;/canvas&gt;</code></pre>
+
+        <h3>إضافة صورة متجاوبة</h3>
+        <pre><code>&lt;picture&gt;
+    &lt;source media="(max-width: 600px)"
+            srcset="small.jpg"&gt;
+    &lt;source media="(min-width: 601px)"
+            srcset="large.jpg"&gt;
+    &lt;img src="large.jpg" alt="صورة متجاوبة"&gt;
+&lt;/picture&gt;</code></pre>
+    </section>
+
+    <section class="lesson" id="lesson10">
+        <h2>الدرس العاشر: SEO وإمكانية الوصول</h2>
+
+        <h3>ما هو SEO؟</h3>
+        <p>
+            SEO هو تحسين صفحة الموقع لتكون مفهومة بشكل أفضل
+            لمحركات البحث، مما يساعد على ظهورها في نتائج البحث.
+        </p>
+
+        <h3>نصائح أساسية</h3>
+        <ul>
+            <li>اكتب عنوانًا واضحًا داخل title.</li>
+            <li>أضف وصفًا مناسبًا داخل meta description.</li>
+            <li>استخدم العناوين بترتيب منطقي.</li>
+            <li>اكتب وصفًا مناسبًا للصور باستخدام alt.</li>
+            <li>استخدم عناصر HTML الدلالية.</li>
+            <li>اكتب محتوى مفيدًا وواضحًا للزائر.</li>
+        </ul>
+
+        <h3>ما هي Accessibility؟</h3>
+        <p>
+            إمكانية الوصول تعني تصميم صفحات يمكن لمختلف
+            المستخدمين التعامل معها، بما في ذلك مستخدمو
+            قارئات الشاشة ولوحة المفاتيح.
+        </p>
+
+        <h3>ربط label بحقل الإدخال</h3>
+        <pre><code>&lt;label for="email"&gt;
+    البريد الإلكتروني
+&lt;/label&gt;
+
+&lt;input type="email"
+       id="email"
+       name="email"&gt;</code></pre>
+
+        <h3>وصف الصور</h3>
+        <pre><code>&lt;img src="car.jpg"
+     alt="سيارة حمراء أمام مبنى"&gt;</code></pre>
+
+        <h3>استخدام aria-label</h3>
+        <pre><code>&lt;button aria-label="إغلاق القائمة"&gt;
+    X
+&lt;/button&gt;</code></pre>
+    </section>
+
+    <section class="practice" id="practice">
+        <h2>التطبيق العملي النهائي</h2>
+
+        <p>
+            أنشئ ملفًا باسم practice.html واكتب الكود التالي:
+        </p>
+
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;موقعي الشخصي&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;مرحباً بكم في موقعي&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;a href="#about"&gt;من أنا&lt;/a&gt;
+        &lt;a href="#skills"&gt;مهاراتي&lt;/a&gt;
+        &lt;a href="#contact"&gt;تواصل معي&lt;/a&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;section id="about"&gt;
+            &lt;h2&gt;من أنا؟&lt;/h2&gt;
+            &lt;p&gt;أنا طالب أتعلم تصميم المواقع.&lt;/p&gt;
+            &lt;img src="photo.jpg"
+                 alt="صورتي الشخصية"
+                 width="200"&gt;
+        &lt;/section&gt;
+
+        &lt;section id="skills"&gt;
+            &lt;h2&gt;مهاراتي&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;HTML&lt;/li&gt;
+                &lt;li&gt;CSS&lt;/li&gt;
+                &lt;li&gt;JavaScript&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;section id="contact"&gt;
+            &lt;h2&gt;تواصل معي&lt;/h2&gt;
+            &lt;form&gt;
+                &lt;input type="text" placeholder="اسمك"&gt;
+                &lt;input type="email" placeholder="بريدك الإلكتروني"&gt;
+                &lt;textarea placeholder="رسالتك"&gt;&lt;/textarea&gt;
+                &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;جميع الحقوق محفوظة&lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>مطلوب منك</h3>
+        <ul>
+            <li>غيّر اسم الموقع إلى اسمك.</li>
+            <li>أضف صورة شخصية.</li>
+            <li>أضف 5 مهارات في القائمة.</li>
+            <li>أضف رابطًا إلى موقع آخر.</li>
+            <li>أضف جدولًا لعرض معلوماتك.</li>
+            <li>جرّب فتح الصفحة في المتصفح.</li>
+        </ul>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+        <h2>اختبر معلوماتك في HTML</h2>
+
+        <p>
+            الاختبار يحتوي على 30 سؤالًا،
+            وتظهر لك 10 أسئلة مختلفة في كل محاولة.
+        </p>
+
+        <div class="quiz-info">
+            <span id="questionCount">10 أسئلة</span>
+            <span id="quizProgress">لم تبدأ الاختبار بعد</span>
+        </div>
+
+        <form id="quizForm">
+            <div id="questions"></div>
+
+            <button type="submit" class="main-btn">
+                تصحيح الاختبار
+            </button>
+        </form>
+
+        <div id="result" class="result" aria-live="polite"></div>
+
+        <button id="retryBtn"
+                class="main-btn retry"
+                type="button">
+            اختبار جديد بأسئلة مختلفة
+        </button>
+    </section>
+
+</main>
+
+<footer>
+    <p>أكاديمية الطالب © 2026 - تعلم وطور نفسك</p>
+</footer>
+
+</body>
+</html>

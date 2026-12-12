@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="أكاديمية الطالب لتعلم البرمجة والكمبيوتر">
+    <title>أكاديمية الطالب | تعلم وطور نفسك</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <a href="#" class="logo">🎓 أكاديمية الطالب</a>
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home">الرئيسية</a>
+            <a href="#courses">الكورسات</a>
+            <a href="#computer">الكمبيوتر</a>
+            <a href="#tests">الاختبارات</a>
+            <a href="#about">عن الأكاديمية</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div>
+        <span class="tag">التعلم يبدأ من هنا</span>
+        <h1>طور مهاراتك واصنع <span>مستقبلك</span></h1>
+        <p>
+            تعلم البرمجة والكمبيوتر واختبر معلوماتك
+            من خلال منصة تعليمية عربية مجانية.
+        </p>
+        <a href="#courses" class="main-btn">ابدأ التعلم الآن</a>
+    </div>
+    <div class="hero-icon">💻</div>
+</section>
+
+<section class="section" id="courses">
+    <h2>أكاديمية البرمجة</h2>
+    <p class="subtitle">ابدأ رحلتك في عالم البرمجة من الصفر</p>
+
+    <div class="search-box">
+        <input id="search" placeholder="ابحث عن درس أو كورس...">
+    </div>
+
+    <div class="cards" id="courseList">
+
+        <article class="card" data-name="html">
+            <div class="card-icon">🌐</div>
+            <h3>تعلم HTML</h3>
+            <p>تعلم بناء صفحات المواقع من البداية.</p>
+            <span>مبتدئ</span>
+            <a href="html-course.html">ابدأ التعلم ←</a>
+        </article>
+
+        <article class="card" data-name="css">
+            <div class="card-icon">🎨</div>
+            <h3>تعلم CSS</h3>
+            <p>تعلم تنسيق المواقع والألوان والتصميم.</p>
+            <span>مبتدئ</span>
+            <a href="css-course.html">ابدأ التعلم ←</a>
+        </article>
+
+        <article class="card" data-name="javascript">
+            <div class="card-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>اجعل موقعك تفاعلياً باستخدام جافاسكريبت.</p>
+            <span>متوسط</span>
+            <a href="js-course.html">ابدأ التعلم ←</a>
+        </article>
+
+    </div>
+</section>
+
+<section class="section" id="computer">
+    <h2>عالم الكمبيوتر</h2>
+    <p class="subtitle">اكتشف التكنولوجيا وتعلم أساسياتها</p>
+
+    <div class="cards" id="computerCourseList"></div>
+
+        <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>أساسيات الكمبيوتر</h3>
+            <p>تعرف على مكونات الكمبيوتر وأنظمة التشغيل.</p>
+            <a href="computer-course.html">ابدأ التعلم ←</a>
+        </article>
+
+        <article class="card" data-name="network">
+            <div class="card-icon">🌍</div>
+            <h3>الشبكات والإنترنت</h3>
+            <p>تعلم أساسيات الشبكات وكيف يعمل الإنترنت.</p>
+            <span>من المبتدئ إلى المتقدم</span>
+            <a href="network-course.html">ابدأ التعلم ←</a>
+        </article>
+
+      <article class="card" data-name="cybersecurity">
+  <div class="card-icon">🔐</div>
+  <h3>Cyber Security</h3>
+  <p>تعلم الأمن السيبراني وحماية الحسابات والأجهزة والشبكات.</p>
+  <span>مبتدئ</span>
+  <a href="cybersecurity-course.html">ابدأ التعلم ←</a>
+</article>
+</div>
+</section>
+
+<section class="section quiz-section" id="tests">
+    <h2>اختبر معلوماتك</h2>
+    <p class="subtitle">جرب اختبار HTML واحصل على نتيجتك فوراً</p>
+
+    <div class="quiz-box">
+        <h3 id="question">
+            ما اللغة المستخدمة لبناء هيكل صفحات الويب؟
+        </h3>
+
+        <div id="answers">
+            <button class="answer" data-correct="true">HTML</button>
+            <button class="answer">CSS</button>
+            <button class="answer">JavaScript</button>
+            <button class="answer">Python</button>
+        </div>
+
+        <p id="result"></p>
+        <button class="main-btn" id="nextQuestion">
+            السؤال التالي
+        </button>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <h2>عن أكاديمية الطالب</h2>
+    <p>
+        منصة عربية هدفها مساعدة الطلاب على تعلم البرمجة
+        والكمبيوتر والمهارات الرقمية من خلال شروحات واختبارات
+        ومحتوى تعليمي مبسط.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 أكاديمية الطالب - جميع الحقوق محفوظة</p>
+    <p>التعلم استثمار في مستقبلك 💙</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

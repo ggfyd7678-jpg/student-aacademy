@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس CSS | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="css-course.css">
+    <script src="css-course.js" defer></script>
+    <script src="progress.js" defer></script>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">🎓 أكاديمية الطالب</a>
+    <a href="index.html" class="back">الصفحة الرئيسية</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">من الصفر إلى الاحتراف</span>
+        <h1>🎨 تعلم CSS بالكامل</h1>
+        <p>تعلم تصميم وتنسيق مواقع الويب خطوة بخطوة، من أول لون وحتى تصميم المواقع الاحترافية.</p>
+        <a href="#lessons" class="start">ابدأ التعلم ↓</a>
+    </section>
+
+    <section class="course-info">
+        <h2>📌 ماذا ستتعلم في هذا الكورس؟</h2>
+        <ul>
+            <li>أساسيات CSS وطرق ربطها بصفحات HTML.</li>
+            <li>الألوان والخطوط والخلفيات والتنسيقات.</li>
+            <li>المسافات والحدود ونموذج الصندوق.</li>
+            <li>Flexbox وGrid وترتيب العناصر.</li>
+            <li>تصميم المواقع المتجاوبة مع الموبايل.</li>
+            <li>الحركات والانتقالات والتأثيرات.</li>
+            <li>المتغيرات وPseudo Classes وPseudo Elements.</li>
+            <li>مشروعات عملية لتصميم مواقع كاملة.</li>
+        </ul>
+    </section>
+
+    <section id="lessons">
+        <h2>📚 المستوى الأول: أساسيات CSS</h2>
+
+        <article class="lesson">
+            <h3>الدرس 1: ما هي CSS؟</h3>
+            <p>CSS اختصار لـ Cascading Style Sheets، وهي اللغة المسؤولة عن شكل وتصميم صفحات الويب.</p>
+            <p>HTML تبني هيكل الصفحة، أما CSS فتتحكم في ألوان العناصر وأحجامها وترتيبها.</p>
+            <pre><code>h1 {
+    color: blue;
+    font-size: 30px;
+}</code></pre>
+            <p>هذا المثال يجعل العنوان أزرق وحجم الخط 30 بكسل.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 2: طرق إضافة CSS</h3>
+            <p>هناك ثلاث طرق لإضافة CSS:</p>
+            <ul>
+                <li>Inline: داخل العنصر باستخدام style.</li>
+                <li>Internal: داخل وسم style في صفحة HTML.</li>
+                <li>External: في ملف CSS خارجي، وهي الطريقة المفضلة للمشروعات.</li>
+            </ul>
+            <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 3: المحددات Selectors</h3>
+            <p>المحددات تختار العناصر التي نريد تطبيق التنسيق عليها.</p>
+            <pre><code>p {
+    color: red;
+}
+
+.title {
+    font-size: 25px;
+}
+
+#header {
+    background: black;
+}
+
+* {
+    box-sizing: border-box;
+}</code></pre>
+            <p>النقطة مع class، والرمز # مع id، والنجمة تختار جميع العناصر.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 4: الألوان Color</h3>
+            <p>يمكن تحديد الألوان باستخدام أسماء الألوان أو HEX أو RGB أو HSL.</p>
+            <pre><code>h1 {
+    color: red;
+}
+
+p {
+    color: #1976d2;
+}
+
+body {
+    background-color: rgb(240, 240, 240);
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 5: تنسيق النصوص والخطوط</h3>
+            <pre><code>p {
+    color: #333;
+    font-size: 18px;
+    font-family: Arial;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.8;
+    text-decoration: none;
+}</code></pre>
+            <ul>
+                <li>font-size: حجم الخط.</li>
+                <li>font-family: نوع الخط.</li>
+                <li>font-weight: سمك الخط.</li>
+                <li>text-align: محاذاة النص.</li>
+                <li>line-height: ارتفاع السطر.</li>
+                <li>text-decoration: الزخرفة مثل الخط أسفل النص.</li>
+            </ul>
+        </article>
+
+        <h2>📚 المستوى الثاني: تنسيق العناصر والتخطيط</h2>
+
+        <article class="lesson">
+            <h3>الدرس 6: العرض والارتفاع</h3>
+            <pre><code>.box {
+    width: 300px;
+    height: 150px;
+    min-width: 100px;
+    max-width: 500px;
+}</code></pre>
+            <p>width تحدد العرض، وheight تحدد الارتفاع، ويمكن استخدام min وmax لتحديد الحدود.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 7: Margin وPadding</h3>
+            <p>Margin هي المسافة خارج العنصر، أما Padding فهي المسافة داخل العنصر بين المحتوى والحدود.</p>
+            <pre><code>.box {
+    margin: 20px;
+    padding: 15px;
+}</code></pre>
+            <p>يمكن تحديد كل اتجاه بشكل منفصل:</p>
+            <pre><code>.box {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    padding-right: 15px;
+    padding-left: 15px;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 8: الحدود Border</h3>
+            <pre><code>.card {
+    border: 2px solid black;
+    border-radius: 12px;
+    border-color: blue;
+    border-style: solid;
+}</code></pre>
+            <p>يمكن تغيير سمك الحدود ولونها ونوعها، كما يمكن تدوير الزوايا باستخدام border-radius.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 9: نموذج الصندوق Box Model</h3>
+            <p>كل عنصر في CSS يتكون من المحتوى والحشو والحدود والمساحة الخارجية.</p>
+            <pre><code>* {
+    box-sizing: border-box;
+}
+
+.card {
+    width: 300px;
+    padding: 20px;
+    border: 5px solid black;
+}</code></pre>
+            <p>استخدام border-box يجعل حساب العرض أسهل لأنه يضم الحشو والحدود داخل العرض المحدد.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 10: الخلفيات Background</h3>
+            <pre><code>body {
+    background-color: #eee;
+    background-image: url("image.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}</code></pre>
+            <p>يمكن استخدام لون أو صورة أو تدرج لوني كخلفية.</p>
+            <pre><code>.box {
+    background: linear-gradient(
+        90deg,
+        blue,
+        purple
+    );
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 11: Display</h3>
+            <p>تتحكم display في طريقة ظهور العنصر داخل الصفحة.</p>
+            <pre><code>.one {
+    display: block;
+}
+
+.two {
+    display: inline;
+}
+
+.three {
+    display: inline-block;
+}
+
+.hidden {
+    display: none;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 12: Position</h3>
+            <p>تحدد position طريقة تحديد مكان العنصر.</p>
+            <pre><code>.box {
+    position: relative;
+    top: 10px;
+}
+
+.child {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.fixed {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+.sticky {
+    position: sticky;
+    top: 0;
+}</code></pre>
+            <p>الأنواع الأساسية: static وrelative وabsolute وfixed وsticky.</p>
+        </article>
+
+        <h2>📚 المستوى الثالث: التخطيطات والتصميم المتجاوب</h2>
+
+        <article class="lesson">
+            <h3>الدرس 13: Flexbox</h3>
+            <p>Flexbox نظام لترتيب العناصر داخل حاوية في صف أو عمود.</p>
+            <pre><code>.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}</code></pre>
+            <ul>
+                <li>flex-direction: اتجاه العناصر.</li>
+                <li>justify-content: توزيع العناصر على المحور الرئيسي.</li>
+                <li>align-items: محاذاة العناصر على المحور العرضي.</li>
+                <li>gap: المسافة بين العناصر.</li>
+                <li>flex-wrap: السماح بانتقال العناصر لسطر جديد.</li>
+            </ul>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 14: CSS Grid</h3>
+            <p>Grid يساعدك على إنشاء تخطيطات باستخدام صفوف وأعمدة.</p>
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}</code></pre>
+            <p>يمكن تغيير عدد الأعمدة وحجمها حسب احتياج التصميم.</p>
+            <pre><code>.container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 15: تصميم الصور</h3>
+            <pre><code>img {
+    width: 100%;
+    max-width: 400px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}</code></pre>
+            <p>object-fit تتحكم في طريقة ملاءمة الصورة داخل المساحة المحددة.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 16: التصميم المتجاوب Responsive Design</h3>
+            <p>التصميم المتجاوب يجعل الموقع مناسبًا للكمبيوتر والتابلت والموبايل.</p>
+            <pre><code>/* الشاشات الصغيرة */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+/* الشاشات المتوسطة */
+@media (min-width: 601px) and (max-width: 900px) {
+    .container {
+        gap: 10px;
+    }
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 17: الوحدات Units</h3>
+            <p>توجد وحدات مختلفة لتحديد الأحجام والمسافات.</p>
+            <ul>
+                <li>px: بكسل.</li>
+                <li>%: نسبة من حجم العنصر الأب.</li>
+                <li>em: نسبة إلى حجم خط العنصر الأب في أغلب الاستخدامات.</li>
+                <li>rem: نسبة إلى حجم خط العنصر الأساسي.</li>
+                <li>vw: نسبة من عرض الشاشة.</li>
+                <li>vh: نسبة من ارتفاع الشاشة.</li>
+            </ul>
+            <pre><code>.title {
+    font-size: 2rem;
+}
+
+.container {
+    width: 90%;
+    min-height: 50vh;
+}</code></pre>
+        </article>
+
+        <h2>📚 المستوى الرابع: CSS المتقدم</h2>
+
+        <article class="lesson">
+            <h3>الدرس 18: Pseudo Classes</h3>
+            <p>تستخدم لتنسيق العنصر في حالة معينة، مثل مرور المؤشر أو تحديد الحقل.</p>
+            <pre><code>button:hover {
+    background: green;
+}
+
+input:focus {
+    border-color: blue;
+}
+
+li:first-child {
+    color: red;
+}
+
+li:last-child {
+    color: green;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 19: Pseudo Elements</h3>
+            <p>تستخدم لتنسيق جزء من العنصر أو إضافة محتوى تجميلي.</p>
+            <pre><code>p::first-letter {
+    font-size: 30px;
+}
+
+.title::after {
+    content: " ★";
+    color: orange;
+}
+
+.title::before {
+    content: "● ";
+    color: blue;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 20: الظلال Shadows</h3>
+            <pre><code>.card {
+    box-shadow: 0 5px 15px #00000025;
+}
+
+h1 {
+    text-shadow: 2px 2px 5px gray;
+}</code></pre>
+            <p>box-shadow لظل الصندوق، وtext-shadow لظل النص.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 21: الانتقالات Transition</h3>
+            <p>تجعل الانتقال بين شكلين أكثر سلاسة.</p>
+            <pre><code>button {
+    background: blue;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background: green;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 22: التحويلات Transform</h3>
+            <pre><code>.box:hover {
+    transform: scale(1.1);
+}
+
+.card {
+    transform: rotate(5deg);
+}
+
+.image {
+    transform: translateX(10px);
+}</code></pre>
+            <p>يمكن التكبير والتدوير والتحريك باستخدام transform.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 23: Animation</h3>
+            <p>تسمح بإنشاء حركة مستمرة باستخدام keyframes.</p>
+            <pre><code>@keyframes move {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(100px);
+    }
+}
+
+.box {
+    animation: move 2s infinite alternate;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 24: متغيرات CSS</h3>
+            <p>تساعد المتغيرات في إعادة استخدام الألوان والقيم في أكثر من مكان.</p>
+            <pre><code>:root {
+    --main-color: #1976d2;
+    --text-color: #222;
+    --space: 20px;
+}
+
+button {
+    background: var(--main-color);
+}
+
+.card {
+    padding: var(--space);
+    color: var(--text-color);
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 25: Specificity وأولوية التنسيق</h3>
+            <p>عندما تتعارض قواعد CSS، تؤثر قوة المحدد وترتيب القواعد وأهمية التصريح على النتيجة.</p>
+            <pre><code>p {
+    color: blue;
+}
+
+.text {
+    color: green;
+}
+
+#message {
+    color: red;
+}</code></pre>
+            <p>في هذا المثال، محدد id أقوى من class ومحدد العنصر العادي.</p>
+            <p>تجنب استخدام !important بكثرة حتى لا يصعب التحكم في التنسيقات.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 26: Overflow</h3>
+            <p>تتحكم في المحتوى الذي يتجاوز حجم العنصر.</p>
+            <pre><code>.box {
+    width: 200px;
+    height: 100px;
+    overflow: auto;
+}</code></pre>
+            <p>من القيم: visible وhidden وscroll وauto.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 27: z-index</h3>
+            <p>تتحكم في ترتيب تراكب العناصر عندما تكون العناصر في سياقات تكديس مناسبة.</p>
+            <pre><code>.box-one {
+    position: relative;
+    z-index: 2;
+}
+
+.box-two {
+    position: relative;
+    z-index: 1;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 28: التعامل مع القوائم والأزرار</h3>
+            <pre><code>ul {
+    list-style: none;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 20px;
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 29: تنظيم ملفات CSS</h3>
+            <p>من الأفضل تقسيم التنسيقات إلى أقسام واضحة لتسهيل تعديل المشروع.</p>
+            <pre><code>/* الألوان العامة */
+:root {
+    --main: #1976d2;
+}
+
+/* التنسيق العام */
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* رأس الموقع */
+header {
+    background: var(--main);
+}
+
+/* المحتوى */
+main {
+    padding: 20px;
+}
+
+/* الشاشات الصغيرة */
+@media (max-width: 600px) {
+    main {
+        padding: 10px;
+    }
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 30: أفضل ممارسات CSS</h3>
+            <ul>
+                <li>استخدم أسماء واضحة للكلاسات.</li>
+                <li>تجنب تكرار التنسيقات.</li>
+                <li>استخدم ملف CSS خارجي.</li>
+                <li>اهتم بتصميم الموبايل.</li>
+                <li>استخدم Flexbox وGrid عند الحاجة.</li>
+                <li>اختبر الموقع على أحجام شاشات مختلفة.</li>
+                <li>حافظ على تنظيم الكود وسهولة قراءته.</li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="practice">
+        <h2>💻 التطبيق العملي التفاعلي</h2>
+        <p>غيّر لون النص والخلفية وشاهد النتيجة مباشرة.</p>
+
+        <div class="demo" id="demo">
+            <h3>مرحبًا بك في CSS 🎨</h3>
+            <p>أنا أتعلم تصميم المواقع باستخدام CSS.</p>
+        </div>
+
+        <div class="controls">
+            <label for="textColor">لون النص:</label>
+            <input type="color" id="textColor" value="#ffffff">
+
+            <label for="bgColor">لون الخلفية:</label>
+            <input type="color" id="bgColor" value="#1976d2">
+        </div>
+
+        <button id="applyStyle">تطبيق التنسيق</button>
+    </section>
+
+    <section class="practice">
+        <h2>🏆 المشروع النهائي</h2>
+        <p>بعد الانتهاء من الكورس، حاول تنفيذ مشروع موقع شخصي يحتوي على:</p>
+        <ul>
+            <li>رأس موقع يحتوي على شعار وقائمة تنقل.</li>
+            <li>قسم تعريفي يحتوي على صورة ونص.</li>
+            <li>ثلاث بطاقات تعرض مهاراتك أو خدماتك.</li>
+            <li>قسم للتواصل يحتوي على روابط.</li>
+            <li>تصميم متجاوب يعمل على الموبايل والكمبيوتر.</li>
+        </ul>
+        <p>استخدم HTML لبناء الصفحة وCSS لتنسيقها.</p>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+        <h2>📝 اختبار CSS الشامل</h2>
+        <p>اختبر معلوماتك من خلال 10 أسئلة عشوائية من بنك الأسئلة.</p>
+
+        <div id="quizArea">
+            <button id="startQuiz">ابدأ الاختبار</button>
+        </div>
+
+        <div id="result"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 أكاديمية الطالب - جميع الحقوق محفوظة</p>
+</footer>
+
+</body>
+</html>

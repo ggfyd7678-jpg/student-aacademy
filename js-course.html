@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كورس JavaScript | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="js-course.css">
+    <script src="js-course.js" defer></script>
+    <script src="progress.js" defer></script>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">🎓 أكاديمية الطالب</a>
+    <a href="index.html" class="back">الصفحة الرئيسية</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">من الصفر إلى المستوى المتقدم</span>
+        <h1>⚡ تعلم JavaScript بالكامل</h1>
+        <p>تعلم البرمجة وإنشاء المواقع التفاعلية والتطبيقات باستخدام JavaScript خطوة بخطوة.</p>
+        <a href="#lessons" class="start">ابدأ التعلم ↓</a>
+    </section>
+
+    <section class="course-info">
+        <h2>📌 ماذا ستتعلم؟</h2>
+        <ul>
+            <li>أساسيات البرمجة والمتغيرات وأنواع البيانات.</li>
+            <li>الشروط والعمليات الحسابية والحلقات.</li>
+            <li>الدوال والمصفوفات والكائنات.</li>
+            <li>التعامل مع HTML وCSS باستخدام DOM.</li>
+            <li>الأحداث والتحقق من المدخلات.</li>
+            <li>التخزين المحلي Local Storage.</li>
+            <li>JSON وFetch API والبرمجة غير المتزامنة.</li>
+            <li>مشروعات عملية واختبارات لتقييم مستواك.</li>
+        </ul>
+    </section>
+
+    <section id="lessons">
+
+        <h2>📚 المستوى الأول: أساسيات JavaScript</h2>
+
+        <article class="lesson">
+            <h3>الدرس 1: ما هي JavaScript؟</h3>
+            <p>JavaScript لغة برمجة تستخدم لإضافة التفاعل إلى صفحات الويب. تستطيع من خلالها تشغيل الأزرار وتغيير النصوص وإجراء العمليات الحسابية والتعامل مع المستخدم.</p>
+            <pre><code>alert("أهلاً بك في JavaScript");
+
+console.log("أنا أتعلم البرمجة");</code></pre>
+            <p>alert تعرض رسالة للمستخدم، أما console.log فتطبع نتيجة داخل وحدة التحكم في المتصفح.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 2: ربط JavaScript بصفحة HTML</h3>
+            <p>يمكن كتابة JavaScript داخل صفحة HTML أو وضعها في ملف خارجي. الأفضل في المشروعات استخدام ملف خارجي.</p>
+            <pre><code>&lt;script src="script.js" defer&gt;&lt;/script&gt;</code></pre>
+            <p>كلمة defer تجعل المتصفح ينفذ الملف بعد تحليل HTML.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 3: المتغيرات Variables</h3>
+            <p>المتغيرات أماكن لتخزين البيانات واستخدامها لاحقًا.</p>
+            <pre><code>let name = "Ahmed";
+let age = 20;
+
+const country = "Egypt";
+
+name = "Ali";
+age = 21;
+
+console.log(name);
+console.log(age);</code></pre>
+            <ul>
+                <li>let: متغير يمكن إعادة إسناد قيمة له.</li>
+                <li>const: لا يمكن إعادة إسناد قيمة جديدة له.</li>
+                <li>var: طريقة قديمة لإنشاء المتغيرات.</li>
+            </ul>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 4: أنواع البيانات Data Types</h3>
+            <pre><code>let name = "Ali";
+let age = 20;
+let price = 15.5;
+let isStudent = true;
+let result;
+let emptyValue = null;</code></pre>
+            <ul>
+                <li>String: النصوص.</li>
+                <li>Number: الأرقام.</li>
+                <li>Boolean: true أو false.</li>
+                <li>Undefined: قيمة لم يتم تحديدها.</li>
+                <li>Null: قيمة فارغة مقصودة.</li>
+                <li>Object: الكائنات.</li>
+                <li>BigInt وSymbol: أنواع أخرى متقدمة.</li>
+            </ul>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 5: العمليات الحسابية</h3>
+            <pre><code>let x = 20;
+let y = 5;
+
+console.log(x + y);
+console.log(x - y);
+console.log(x * y);
+console.log(x / y);
+console.log(x % y);
+console.log(x ** y);</code></pre>
+            <p>العمليات تشمل الجمع والطرح والضرب والقسمة وباقي القسمة والأس.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 6: عمليات المقارنة</h3>
+            <pre><code>let age = 18;
+
+console.log(age > 15);
+console.log(age < 20);
+console.log(age >= 18);
+console.log(age <= 25);
+console.log(age === 18);
+console.log(age !== 10);</code></pre>
+            <p>نتيجة المقارنة تكون true أو false.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 7: العمليات المنطقية</h3>
+            <pre><code>let age = 20;
+let hasCard = true;
+
+console.log(age >= 18 && hasCard);
+console.log(age >= 18 || hasCard);
+console.log(!hasCard);</code></pre>
+            <ul>
+                <li>&& تعني AND: يجب تحقق الشرطين.</li>
+                <li>|| تعني OR: يكفي تحقق شرط واحد.</li>
+                <li>! تعني NOT: تعكس القيمة المنطقية.</li>
+            </ul>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 8: الشروط If وElse</h3>
+            <pre><code>let grade = 80;
+
+if (grade >= 90) {
+    console.log("ممتاز");
+} else if (grade >= 75) {
+    console.log("جيد جداً");
+} else if (grade >= 50) {
+    console.log("ناجح");
+} else {
+    console.log("حاول مرة أخرى");
+}</code></pre>
+            <p>تستخدم الشروط لتنفيذ أوامر مختلفة حسب نتيجة الشرط.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 9: Switch</h3>
+            <p>تستخدم switch عندما نريد الاختيار بين عدة حالات.</p>
+            <pre><code>let day = 2;
+
+switch (day) {
+    case 1:
+        console.log("السبت");
+        break;
+
+    case 2:
+        console.log("الأحد");
+        break;
+
+    case 3:
+        console.log("الاثنين");
+        break;
+
+    default:
+        console.log("يوم غير معروف");
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 10: الحلقات Loops</h3>
+            <p>الحلقات تستخدم لتكرار تنفيذ مجموعة من الأوامر.</p>
+            <pre><code>for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+let x = 1;
+
+while (x <= 5) {
+    console.log(x);
+    x++;
+}</code></pre>
+            <p>توجد أيضًا حلقة do...while التي تنفذ الأوامر مرة واحدة على الأقل قبل اختبار الشرط.</p>
+        </article>
+
+        <h2>📚 المستوى الثاني: الدوال والمصفوفات والكائنات</h2>
+
+        <article class="lesson">
+            <h3>الدرس 11: الدوال Functions</h3>
+            <p>الدالة مجموعة أوامر نكتبها مرة واحدة ونستطيع استدعاءها أكثر من مرة.</p>
+            <pre><code>function welcome(name) {
+    return "أهلاً " + name;
+}
+
+let message = welcome("Ahmed");
+
+console.log(message);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 12: Parameters وArguments</h3>
+            <pre><code>function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 5));
+console.log(add(20, 30));</code></pre>
+            <p>Parameters هي المتغيرات الموجودة في تعريف الدالة، وArguments هي القيم التي نرسلها عند استدعائها.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 13: Arrow Functions</h3>
+            <pre><code>const sayHello = () => {
+    console.log("Hello");
+};
+
+const add = (a, b) => a + b;
+
+sayHello();
+
+console.log(add(5, 10));</code></pre>
+            <p>Arrow Function طريقة مختصرة لكتابة الدوال.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 14: المصفوفات Arrays</h3>
+            <pre><code>let fruits = [
+    "Apple",
+    "Banana",
+    "Orange"
+];
+
+console.log(fruits[0]);
+console.log(fruits[1]);
+console.log(fruits.length);</code></pre>
+            <p>المصفوفة تخزن مجموعة من القيم، ويبدأ ترقيم العناصر من صفر.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 15: أهم عمليات المصفوفات</h3>
+            <pre><code>let numbers = [10, 20, 30];
+
+numbers.push(40);
+numbers.pop();
+
+numbers.unshift(5);
+numbers.shift();
+
+console.log(numbers.includes(20));
+console.log(numbers.indexOf(30));</code></pre>
+            <ul>
+                <li>push: إضافة عنصر للنهاية.</li>
+                <li>pop: حذف آخر عنصر.</li>
+                <li>unshift: إضافة عنصر للبداية.</li>
+                <li>shift: حذف أول عنصر.</li>
+                <li>includes: التحقق من وجود قيمة.</li>
+                <li>indexOf: معرفة موقع القيمة.</li>
+            </ul>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 16: Loop مع Arrays</h3>
+            <pre><code>let names = ["Ali", "Ahmed", "Omar"];
+
+for (let i = 0; i < names.length; i++) {
+    console.log(names[i]);
+}
+
+names.forEach(function(name) {
+    console.log(name);
+});</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 17: عمليات map وfilter وreduce</h3>
+            <pre><code>let numbers = [1, 2, 3, 4, 5];
+
+let doubled = numbers.map(n => n * 2);
+
+let even = numbers.filter(n => n % 2 === 0);
+
+let total = numbers.reduce(
+    (sum, n) => sum + n, 0
+);
+
+console.log(doubled);
+console.log(even);
+console.log(total);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 18: الكائنات Objects</h3>
+            <pre><code>let student = {
+    name: "Ahmed",
+    age: 20,
+    grade: 90
+};
+
+console.log(student.name);
+console.log(student.age);
+
+student.grade = 95;</code></pre>
+            <p>الكائن يخزن البيانات على هيئة خصائص وقيم.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 19: التعامل مع النصوص Strings</h3>
+            <pre><code>let text = "Hello JavaScript";
+
+console.log(text.length);
+console.log(text.toUpperCase());
+console.log(text.toLowerCase());
+console.log(text.includes("Java"));
+console.log(text.slice(0, 5));
+
+let name = "Ali";
+
+console.log(`Welcome ${name}`);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 20: التعامل مع الأرقام وMath</h3>
+            <pre><code>console.log(Math.round(4.6));
+console.log(Math.floor(4.9));
+console.log(Math.ceil(4.1));
+console.log(Math.max(10, 20, 30));
+console.log(Math.min(10, 20, 30));
+console.log(Math.random());
+
+let randomNumber = Math.floor(
+    Math.random() * 10
+) + 1;
+
+console.log(randomNumber);</code></pre>
+        </article>
+
+        <h2>📚 المستوى الثالث: DOM والأحداث والتفاعل</h2>
+
+        <article class="lesson">
+            <h3>الدرس 21: ما هو DOM؟</h3>
+            <p>DOM هو نموذج يمثل عناصر صفحة HTML في صورة كائنات يمكن لجافاسكريبت الوصول إليها وتعديلها.</p>
+            <pre><code>let title = document.getElementById("title");
+
+console.log(title);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 22: اختيار عناصر HTML</h3>
+            <pre><code>document.getElementById("title");
+
+document.getElementsByClassName("box");
+
+document.getElementsByTagName("p");
+
+document.querySelector(".box");
+
+document.querySelectorAll("p");</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 23: تغيير محتوى العناصر</h3>
+            <pre><code>let title = document.getElementById("title");
+
+title.textContent = "عنوان جديد";
+
+title.innerHTML = "&lt;strong&gt;مرحباً&lt;/strong&gt;";</code></pre>
+            <p>textContent يتعامل مع النص، بينما innerHTML يقرأ أو يغير محتوى HTML. لا تستخدم innerHTML مع مدخلات غير موثوقة.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 24: تغيير CSS باستخدام JavaScript</h3>
+            <pre><code>let box = document.getElementById("box");
+
+box.style.backgroundColor = "blue";
+box.style.color = "white";
+box.style.padding = "20px";</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 25: الأحداث Events</h3>
+            <pre><code>let button = document.getElementById("btn");
+
+button.addEventListener("click", function() {
+    alert("تم الضغط على الزر");
+});</code></pre>
+            <p>من الأحداث المهمة: click وinput وchange وsubmit وmouseover وkeydown.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 26: التعامل مع حقول الإدخال</h3>
+            <pre><code>let input = document.getElementById("name");
+
+let button = document.getElementById("btn");
+
+button.addEventListener("click", function() {
+    console.log(input.value);
+});</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 27: إنشاء وحذف عناصر HTML</h3>
+            <pre><code>let item = document.createElement("p");
+
+item.textContent = "عنصر جديد";
+
+document.body.appendChild(item);
+
+item.remove();</code></pre>
+        </article>
+
+        <h2>📚 المستوى الرابع: JavaScript المتقدمة</h2>
+
+        <article class="lesson">
+            <h3>الدرس 28: Scope ونطاق المتغيرات</h3>
+            <pre><code>let globalName = "Ahmed";
+
+function test() {
+    let localName = "Ali";
+    console.log(localName);
+}
+
+test();
+
+console.log(globalName);</code></pre>
+            <p>المتغيرات تختلف في نطاق الوصول حسب مكان تعريفها، مثل Global Scope وFunction Scope وBlock Scope.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 29: الفرق بين let وconst وvar</h3>
+            <pre><code>let age = 20;
+age = 21;
+
+const country = "Egypt";
+
+var oldVariable = 10;</code></pre>
+            <p>let وconst لهما نطاق كتلة، أما var فنطاقه دالة أو نطاق عام حسب مكان تعريفه. غالبًا نستخدم const افتراضيًا وlet عند الحاجة لتغيير القيمة.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 30: التعامل مع الأخطاء try وcatch</h3>
+            <pre><code>try {
+    let result = 10 / 2;
+    console.log(result);
+} catch (error) {
+    console.log("حدث خطأ");
+} finally {
+    console.log("انتهى التنفيذ");
+}</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 31: JSON</h3>
+            <p>JSON صيغة تستخدم لتبادل البيانات بين الأنظمة والتطبيقات.</p>
+            <pre><code>let student = {
+    name: "Ahmed",
+    age: 20
+};
+
+let jsonData = JSON.stringify(student);
+
+let objectData = JSON.parse(jsonData);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 32: Local Storage</h3>
+            <p>تستخدم لتخزين بيانات بسيطة في المتصفح بحيث تبقى بعد إغلاق الصفحة.</p>
+            <pre><code>localStorage.setItem("name", "Ahmed");
+
+let name = localStorage.getItem("name");
+
+localStorage.removeItem("name");
+
+// حذف كل البيانات الخاصة بالموقع
+localStorage.clear();</code></pre>
+            <p>القيم المخزنة نصوص؛ استخدم JSON عند تخزين الكائنات والمصفوفات.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 33: Session Storage</h3>
+            <pre><code>sessionStorage.setItem("user", "Ali");
+
+let user = sessionStorage.getItem("user");
+
+sessionStorage.removeItem("user");</code></pre>
+            <p>تخزين Session Storage يستمر خلال جلسة التبويب، ثم ينتهي عادة عند إغلاقها.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 34: setTimeout وsetInterval</h3>
+            <pre><code>setTimeout(function() {
+    console.log("بعد ثانيتين");
+}, 2000);
+
+let timer = setInterval(function() {
+    console.log("مر وقت");
+}, 1000);
+
+// إيقاف التكرار
+clearInterval(timer);</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 35: Promise</h3>
+            <p>Promise تمثل نتيجة عملية قد تنجح أو تفشل في المستقبل.</p>
+            <pre><code>let task = new Promise((resolve, reject) => {
+    resolve("تمت العملية بنجاح");
+});
+
+task.then(result => {
+    console.log(result);
+}).catch(error => {
+    console.log(error);
+});</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 36: Async وAwait</h3>
+            <pre><code>async function getData() {
+    let result = await Promise.resolve("تم التحميل");
+
+    console.log(result);
+}
+
+getData();</code></pre>
+            <p>async وawait يساعدان في كتابة الكود غير المتزامن بطريقة أوضح.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 37: Fetch API</h3>
+            <p>تستخدم Fetch لإرسال طلبات HTTP واستقبال البيانات من الخدمات البرمجية.</p>
+            <pre><code>async function getUsers() {
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("فشل تحميل البيانات");
+        }
+
+        const users = await response.json();
+
+        console.log(users);
+
+    } catch (error) {
+        console.log(error.message);
+    }
+}
+
+getUsers();</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 38: Destructuring</h3>
+            <pre><code>let student = {
+    name: "Ahmed",
+    age: 20
+};
+
+let { name, age } = student;
+
+let numbers = [10, 20, 30];
+
+let [first, second] = numbers;</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 39: Spread وRest</h3>
+            <pre><code>let first = [1, 2, 3];
+
+let second = [...first, 4, 5];
+
+function sum(...numbers) {
+    return numbers.reduce((total, n) => total + n, 0);
+}
+
+console.log(second);
+console.log(sum(10, 20, 30));</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 40: Modules</h3>
+            <p>يمكن تقسيم المشروع إلى ملفات مستقلة لتسهيل تنظيم الكود وإعادة استخدامه.</p>
+            <pre><code>// math.js
+export function add(a, b) {
+    return a + b;
+}
+
+// main.js
+import { add } from "./math.js";
+
+console.log(add(5, 10));</code></pre>
+            <p>عند استخدام Modules في HTML نكتب type="module" داخل script.</p>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 41: Classes</h3>
+            <pre><code>class Student {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    introduce() {
+        return `أنا ${this.name}`;
+    }
+}
+
+let student = new Student("Ahmed", 20);
+
+console.log(student.introduce());</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 42: Inheritance</h3>
+            <pre><code>class Animal {
+    speak() {
+        return "صوت الحيوان";
+    }
+}
+
+class Dog extends Animal {
+    bark() {
+        return "هوهو";
+    }
+}
+
+let dog = new Dog();
+
+console.log(dog.speak());
+console.log(dog.bark());</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 43: Regular Expressions</h3>
+            <p>تستخدم التعبيرات النمطية للبحث عن أنماط داخل النصوص والتحقق منها.</p>
+            <pre><code>let text = "Hello123";
+
+let pattern = /[0-9]+/;
+
+console.log(pattern.test(text));</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 44: Date والتعامل مع الوقت</h3>
+            <pre><code>let today = new Date();
+
+console.log(today.getFullYear());
+console.log(today.getMonth() + 1);
+console.log(today.getDate());
+console.log(today.getHours());</code></pre>
+        </article>
+
+        <article class="lesson">
+            <h3>الدرس 45: مبادئ كتابة كود احترافي</h3>
+            <ul>
+                <li>استخدم أسماء واضحة للمتغيرات والدوال.</li>
+                <li>قسم المشروع إلى ملفات ووحدات.</li>
+                <li>تجنب تكرار الكود.</li>
+                <li>تعامل مع الأخطاء بطريقة مناسبة.</li>
+                <li>تحقق من مدخلات المستخدم.</li>
+                <li>لا تعتمد على بيانات المستخدم باعتبارها موثوقة.</li>
+                <li>اكتب تعليقات عند الحاجة فقط.</li>
+                <li>اختبر الكود بعد كل تعديل.</li>
+            </ul>
+        </article>
+
+    </section>
+
+    <section class="practice">
+        <h2>💻 التطبيق العملي الأول: رسالة ترحيب</h2>
+        <p>اكتب اسمك واضغط على الزر.</p>
+
+        <input type="text" id="userName" placeholder="اكتب اسمك هنا">
+        <button id="welcomeBtn">اعرض رسالة الترحيب</button>
+
+        <div id="welcomeResult" class="output">
+            ستظهر رسالة الترحيب هنا.
+        </div>
+    </section>
+
+    <section class="practice">
+        <h2>🧮 التطبيق العملي الثاني: آلة حاسبة</h2>
+        <p>اكتب رقمين واختر العملية الحسابية.</p>
+
+        <input type="number" id="num1" placeholder="الرقم الأول">
+        <input type="number" id="num2" placeholder="الرقم الثاني">
+
+        <div class="calculator-buttons">
+            <button class="calc-btn" data-operation="add">جمع +</button>
+            <button class="calc-btn" data-operation="subtract">طرح -</button>
+            <button class="calc-btn" data-operation="multiply">ضرب ×</button>
+            <button class="calc-btn" data-operat

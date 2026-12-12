@@ -1,0 +1,394 @@
+/* الإعدادات العامة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #263238;
+    line-height: 1.9;
+}
+
+/* رأس الصفحة */
+header {
+    background: #10233f;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.logo {
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back {
+    color: white;
+    text-decoration: none;
+    background: #1976d2;
+    padding: 8px 16px;
+    border-radius: 8px;
+}
+
+.back:hover {
+    background: #0d5eaa;
+}
+
+/* المحتوى */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+section > h2 {
+    color: #145da0;
+    margin-bottom: 18px;
+    font-size: 25px;
+}
+
+/* الواجهة الرئيسية */
+.hero {
+    background: linear-gradient(135deg, #10233f, #1976d2);
+    color: white;
+    text-align: center;
+    padding: 60px 25px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 25px #10233f25;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #e3efff;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffff25;
+    padding: 7px 18px;
+    border-radius: 25px;
+}
+
+.start {
+    display: inline-block;
+    background: white;
+    color: #145da0;
+    padding: 12px 28px;
+    margin-top: 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.start:hover {
+    background: #e3efff;
+}
+
+/* معلومات الكورس */
+.course-info {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.course-info ul,
+.lesson ul,
+.practice ul {
+    padding-right: 25px;
+}
+
+.course-info li,
+.lesson li,
+.practice li {
+    margin-bottom: 7px;
+}
+
+/* عناوين المستويات */
+#lessons > h2 {
+    background: #e2efff;
+    color: #145da0;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 30px 0 20px;
+    border-right: 5px solid #1976d2;
+}
+
+/* بطاقات الدروس */
+.lesson {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    border-right: 5px solid #1976d2;
+    box-shadow: 0 3px 15px #00000009;
+}
+
+.lesson h3 {
+    color: #145da0;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.lesson p {
+    margin-bottom: 12px;
+}
+
+.lesson li {
+    margin-bottom: 6px;
+}
+
+/* أمثلة الأكواد */
+pre {
+    background: #142338;
+    color: #a8e6ff;
+    direction: ltr;
+    text-align: left;
+    padding: 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 1px solid #263e5d;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+code {
+    font-family: Consolas, monospace;
+    white-space: pre;
+}
+
+/* التطبيق العملي */
+.practice {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000009;
+}
+
+.practice h2 {
+    color: #145da0;
+    margin-bottom: 12px;
+}
+
+.demo {
+    background: #1976d2;
+    color: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.demo h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+input[type="color"] {
+    width: 55px;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    cursor: pointer;
+    background: white;
+}
+
+/* الأزرار */
+button {
+    background: #1976d2;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+button:hover {
+    background: #10569c;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffb300;
+    outline-offset: 3px;
+}
+
+/* الاختبار */
+.quiz-section {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000009;
+}
+
+.quiz-section > p {
+    margin-bottom: 15px;
+}
+
+#quizArea {
+    margin-top: 20px;
+}
+
+.question {
+    background: #f3f6fb;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 16px 0;
+    border: 1px solid #e0e8f1;
+}
+
+.question h3 {
+    color: #263f5c;
+    margin-bottom: 14px;
+}
+
+.option {
+    display: block;
+    background: white;
+    border: 1px solid #dce3eb;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #edf5ff;
+    border-color: #1976d2;
+}
+
+.option input {
+    margin-left: 9px;
+    accent-color: #1976d2;
+}
+
+#result {
+    margin-top: 22px;
+}
+
+#result h2,
+#result h3 {
+    color: #145da0;
+    margin-bottom: 10px;
+}
+
+.correct {
+    color: #16833c;
+    font-weight: bold;
+}
+
+.wrong {
+    color: #d32f2f;
+    font-weight: bold;
+}
+
+/* نهاية الصفحة */
+footer {
+    background: #10233f;
+    color: white;
+    text-align: center;
+    padding: 23px;
+    margin-top: 40px;
+}
+
+/* التابلت */
+@media (max-width: 900px) {
+    .container {
+        width: 94%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+
+/* الموبايل */
+@media (max-width: 600px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    section > h2,
+    #lessons > h2 {
+        font-size: 21px;
+    }
+
+    .lesson,
+    .practice,
+    .course-info,
+    .quiz-section {
+        padding: 17px;
+    }
+
+    .lesson h3 {
+        font-size: 19px;
+    }
+
+    pre {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

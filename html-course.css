@@ -1,0 +1,333 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #263449;
+    line-height: 1.9;
+}
+
+/* رأس الصفحة */
+
+.top {
+    background: linear-gradient(135deg, #101f3c, #1769aa);
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.top h1 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.top p {
+    color: #dcecff;
+}
+
+.top a {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    background: #ffffff20;
+    padding: 7px 16px;
+    border-radius: 8px;
+}
+
+/* قائمة الدروس */
+
+.course-nav {
+    background: white;
+    padding: 14px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.course-nav a {
+    color: #1769aa;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 5px 9px;
+    border-radius: 6px;
+}
+
+.course-nav a:hover {
+    background: #eaf3fc;
+}
+
+/* المحتوى الرئيسي */
+
+.container {
+    width: 92%;
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+.welcome,
+.lesson,
+.practice,
+.quiz-section {
+    background: white;
+    padding: 27px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px #0000000b;
+}
+
+.welcome {
+    border-top: 5px solid #1769aa;
+    background: linear-gradient(135deg, white, #edf6ff);
+}
+
+.welcome h2 {
+    color: #155a96;
+}
+
+.progress,
+.quiz-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    color: #1769aa;
+    font-weight: bold;
+}
+
+.progress span,
+.quiz-info span {
+    background: #eaf3fc;
+    padding: 7px 13px;
+    border-radius: 8px;
+}
+
+/* العناوين والنصوص */
+
+h2 {
+    color: #155a96;
+    font-size: 24px;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e8eef5;
+}
+
+h3 {
+    color: #243e60;
+    font-size: 19px;
+    margin: 22px 0 9px;
+}
+
+p,
+li {
+    margin-bottom: 10px;
+}
+
+ul,
+ol {
+    padding-right: 25px;
+}
+
+b,
+strong {
+    color: #155a96;
+}
+
+/* مربعات الأكواد */
+
+pre {
+    direction: ltr;
+    text-align: left;
+    white-space: pre;
+    overflow-x: auto;
+    background: #101d32;
+    color: #e6f1ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+    line-height: 1.8;
+    border: 1px solid #263b5b;
+}
+
+pre code {
+    font-family: Consolas, monospace;
+}
+
+/* التطبيق العملي */
+
+.practice {
+    border-top: 5px solid #198754;
+}
+
+.practice h2 {
+    color: #198754;
+}
+
+/* الاختبارات */
+
+.quiz-section {
+    border-top: 5px solid #1769aa;
+}
+
+.question {
+    background: #f8fafc;
+    border: 1px solid #dce5f0;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.question h3 {
+    margin: 0 0 12px;
+}
+
+.option {
+    display: block;
+    padding: 9px 12px;
+    margin: 8px 0;
+    background: #edf2f8;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #dcecff;
+}
+
+.option input {
+    margin-left: 8px;
+    accent-color: #1769aa;
+}
+
+/* الأزرار */
+
+.main-btn {
+    border: none;
+    background: #1769aa;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.main-btn:hover {
+    background: #104d80;
+}
+
+.retry {
+    display: none;
+    background: #198754;
+}
+
+.retry:hover {
+    background: #12663e;
+}
+
+/* النتيجة والتصحيح */
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.review {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: #f2f5fa;
+    font-size: 15px;
+}
+
+.correct {
+    border-right: 5px solid #23965c;
+}
+
+.wrong {
+    border-right: 5px solid #d34c4c;
+}
+
+/* تذييل الصفحة */
+
+footer {
+    text-align: center;
+    background: #102c54;
+    color: white;
+    padding: 22px;
+}
+
+/* الشاشات الصغيرة */
+
+@media (max-width: 700px) {
+    .top {
+        padding: 30px 12px;
+    }
+
+    .top h1 {
+        font-size: 24px;
+    }
+
+    .course-nav {
+        gap: 5px;
+        padding: 9px;
+    }
+
+    .course-nav a {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .welcome,
+    .lesson,
+    .practice,
+    .quiz-section {
+        padding: 17px;
+        margin-bottom: 17px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+
+    h3 {
+        font-size: 17px;
+    }
+
+    pre {
+        font-size: 12px;
+        padding: 13px;
+    }
+
+    .progress,
+    .quiz-info {
+        flex-direction: column;
+    }
+
+    .main-btn {
+        width: 100%;
+    }
+}

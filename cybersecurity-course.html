@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="كورس الأمن السيبراني من الصفر">
+  <title>كورس الأمن السيبراني | أكاديمية الطالب</title>
+  <link rel="stylesheet" href="cybersecurity-course.css">
+</head>
+<body>
+
+<header>
+  <nav class="navbar">
+    <a href="index.html" class="logo">🎓 أكاديمية الطالب</a>
+    <a class="back-link" href="index.html">العودة للرئيسية ←</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="tag">مسار تعليمي للمبتدئين</span>
+    <h1>🔐 أساسيات <span>الأمن السيبراني</span></h1>
+    <p>ابدأ من الصفر، وافهم التهديدات الرقمية، وتعلّم حماية أجهزتك وحساباتك وشبكاتك بطريقة عملية ومسؤولة.</p>
+    <a href="#lessons" class="main-btn">ابدأ أول درس</a>
+  </div>
+  <div class="hero-icon">🛡️</div>
+</section>
+
+<main>
+
+  <section class="stats">
+    <div><strong>8</strong><span>دروس تعليمية</span></div>
+    <div><strong>30</strong><span>سؤال في بنك الأسئلة</span></div>
+    <div><strong>10</strong><span>أسئلة في الاختبار القصير</span></div>
+  </section>
+
+  <section class="section" id="lessons">
+    <h2>📚 دروس الكورس</h2>
+    <p class="subtitle">اختر الدرس، اقرأ الشرح، ثم اختبر فهمك.</p>
+
+    <div class="lesson-layout">
+      <aside class="lesson-menu">
+        <h3>محتويات الكورس</h3>
+        <div id="lessonButtons"></div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>تقدمك</span>
+            <b id="progressText">0 / 8</b>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+      </aside>
+
+      <article class="lesson-content">
+        <span class="lesson-number" id="lessonNumber">الدرس 1</span>
+        <h2 id="lessonTitle">مقدمة في الأمن السيبراني</h2>
+        <div id="lessonBody" class="lesson-body"></div>
+
+        <div class="lesson-actions">
+          <button class="secondary-btn" id="prevLesson">الدرس السابق</button>
+          <button class="main-btn" id="completeLesson">تم فهم الدرس ✓</button>
+          <button class="secondary-btn" id="nextLesson">الدرس التالي ←</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section practice-section" id="practice">
+    <h2>🧠 اختبر فهمك بعد الدروس</h2>
+    <p class="subtitle">10 أسئلة عشوائية من بنك الأسئلة، مع تصحيح فوري.</p>
+
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <span id="quizProgress">جاهز للاختبار</span>
+        <span id="quizScore"></span>
+      </div>
+
+      <div id="quizArea">
+        <p>ابدأ اختبارًا قصيرًا لمراجعة المفاهيم الأساسية.</p>
+        <button class="main-btn" id="startQuiz">ابدأ الاختبار القصير</button>
+      </div>
+
+      <div id="quizResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section exam-section" id="exam">
+    <h2>🏆 الامتحان النهائي</h2>
+    <p class="subtitle">امتحان من 20 سؤالًا عشوائيًا. تحتاج إلى 70% للنجاح.</p>
+
+    <div class="exam-card">
+      <div class="exam-info">
+        <span>المدة المقترحة: 20 دقيقة</span>
+        <span>درجة النجاح: 70%</span>
+      </div>
+
+      <p>الامتحان يقيس فهمك لمبادئ الحماية والخصوصية والشبكات والاستجابة للحوادث.</p>
+
+      <button class="main-btn" id="startExam">ابدأ الامتحان النهائي</button>
+
+      <div id="examProgress" class="exam-progress">جاهز للامتحان</div>
+      <div id="examArea"></div>
+      <div id="examResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section safety-note">
+    <h2>⚠️ قواعد الاستخدام المسؤول</h2>
+    <p>
+      تدرّب فقط على أجهزتك أو على بيئات تعليمية لديك تصريح واضح باستخدامها.
+      لا تختبر حسابات أو شبكات أو مواقع أشخاص آخرين، ولا تجمع كلمات مرورهم
+      أو بياناتهم. هذا الكورس للتوعية والدفاع والحماية.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 أكاديمية الطالب - جميع الحقوق محفوظة</p>
+  <p>المعرفة الرقمية تبدأ بالوعي 💙</p>
+</footer>
+
+<script src="cybersecurity-course.js"></script>
+</body>
+</html>
