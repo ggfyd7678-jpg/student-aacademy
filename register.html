@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب | أكاديمية الطالب</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-box {
+      max-width: 420px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #0002;
+      text-align: center;
+    }
+    .auth-box h1 { color: #713d55; }
+    .auth-box input {
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .auth-box button {
+      width: 100%;
+      padding: 13px;
+      background: #713d55;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .auth-box a { color: #713d55; }
+    #message { margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+    <h1>أكاديمية الطالب</h1>
+    <p>أنشئ حسابك وابدأ رحلة التعلم</p>
+
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="اسم الطالب" required>
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+      <input type="password" id="password" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required>
+      <input type="password" id="confirmPassword" placeholder="تأكيد كلمة المرور" required>
+      <button type="submit">إنشاء الحساب</button>
+    </form>
+
+    <p>لديك حساب بالفعل؟
+      <a href="login.html">تسجيل الدخول</a>
+    </p>
+
+    <p id="message" role="status"></p>
+  </div>
+
+  <script type="module">
+    import { registerStudent } from "./auth.js";
+
+    const form = document.getElementById("registerForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        message.textContent = "كلمتا المرور غير متطابقتين.";
+        return;
+      }
+
+      message.textContent = "جاري إنشاء الحساب...";
+
+      try {
+        await registerStudent(name, email, password);
+        message.textContent = "تم إنشاء الحساب بنجاح!";
+        window.location.href = "index.html";
+      } catch (error) {
+        if (error.code === "auth/email-already-in-use") {
+          message.textContent = "هذا البريد مسجل بالفعل.";
+        } else if (error.code === "auth/weak-password") {
+          message.textContent = "كلمة المرور ضعيفة.";
+        } else {
+          message.textContent = "حدث خطأ. تأكد من البيانات وحاول مرة أخرى.";
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

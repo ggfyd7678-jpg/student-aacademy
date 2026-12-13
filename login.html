@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول | أكاديمية الطالب</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .auth-box {
+      max-width: 420px;
+      margin: 70px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #0002;
+      text-align: center;
+    }
+    .auth-box h1 { color: #713d55; }
+    .auth-box input {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .auth-box button {
+      width: 100%;
+      padding: 13px;
+      background: #713d55;
+      color: white;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    .auth-box a { color: #713d55; }
+    #message { margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-box">
+    <h1>أكاديمية الطالب</h1>
+    <p>سجل دخولك لمتابعة التعلم</p>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+      <input type="password" id="password" placeholder="كلمة المرور" required>
+      <button type="submit">تسجيل الدخول</button>
+    </form>
+
+    <p>ليس لديك حساب؟
+      <a href="register.html">إنشاء حساب جديد</a>
+    </p>
+
+    <p id="message" role="status"></p>
+  </div>
+
+  <script type="module">
+    import { loginStudent, checkLogin } from "./auth.js";
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    checkLogin(user => {
+      if (user) {
+        window.location.replace("index.html");
+      }
+    });
+
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      message.textContent = "جاري تسجيل الدخول...";
+
+      try {
+        await loginStudent(email, password);
+        window.location.href = "index.html";
+      } catch (error) {
+        message.textContent = "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.";
+      }
+    });
+  </script>
+
+</body>
+</html>
