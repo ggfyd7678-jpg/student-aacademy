@@ -10,15 +10,21 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
 import { firebaseConfig } from "./firebase-config.js";
 
-// تشغيل Firebase
 const app = initializeApp(firebaseConfig);
 
-// تشغيل نظام تسجيل الدخول
 export const auth = getAuth(app);
+export const db = getFirestore(app);
 
-// إنشاء حساب طالب جديد وحفظ اسمه
+// إنشاء حساب طالب وحفظ بياناته في Firestore
 export async function registerStudent(name, email, password) {
   const credential = await createUserWithEmailAndPassword(
     auth,
@@ -30,15 +36,21 @@ export async function registerStudent(name, email, password) {
     displayName: name
   });
 
+  await setDoc(doc(db, "students", credential.user.uid), {
+    name: name,
+    email: email,
+    createdAt: serverTimestamp()
+  });
+
   return credential;
 }
 
-// تسجيل دخول الطالب
+// تسجيل الدخول
 export function loginStudent(email, password) {
   return signInWithEmailAndPassword(auth, email, password);
 }
 
-// تسجيل خروج الطالب
+// تسجيل الخروج
 export function logoutStudent() {
   return signOut(auth);
 }
