@@ -59,16 +59,11 @@
   </div>
 
   <script type="module">
-    import { loginStudent, checkLogin } from "./auth.js";
+   import { loginStudent } from "./auth.js";
 
     const form = document.getElementById("loginForm");
     const message = document.getElementById("message");
 
-    checkLogin(user => {
-      if (user) {
-        window.location.replace("index.html");
-      }
-    });
 
     form.addEventListener("submit", async event => {
       event.preventDefault();
