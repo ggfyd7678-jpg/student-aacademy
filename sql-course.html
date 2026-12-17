@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تعلم SQL وقواعد البيانات من الصفر للاحتراف">
+    <title>كورس SQL | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="sql-course.css">
+</head>
+<body>
+
+<header class="course-header">
+    <a href="index.html">🎓 أكاديمية الطالب</a>
+    <a href="index.html" class="back-link">العودة للرئيسية ←</a>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="level-badge">من المبتدئ إلى الاحتراف</span>
+        <h1>تعلم SQL وقواعد البيانات</h1>
+        <p>ابدأ رحلتك في عالم قواعد البيانات، وتعلم إنشاء الجداول وإدارة البيانات والاستعلامات وبناء قواعد بيانات احترافية.</p>
+        <div class="hero-stats">
+            <span>📚 10 مستويات</span>
+            <span>🎯 دروس عملية</span>
+            <span>🏆 اختبارات وتقييم</span>
+        </div>
+    </div>
+</section>
+
+<main class="course-container">
+
+    <section class="progress-card">
+        <div class="progress-info">
+            <strong>تقدمك في الكورس</strong>
+            <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+        <p id="completedText">أكملت 0 من 50 درس</p>
+    </section>
+
+    <div class="course-layout">
+
+        <aside class="sidebar">
+            <h2>📚 محتويات الكورس</h2>
+            <div id="levelsList"></div>
+        </aside>
+
+        <section class="lesson-area">
+
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-icon">🗄️</div>
+                <h2>أهلاً بك في كورس SQL</h2>
+                <p>تعلم كيف تخزن البيانات وتنظمها وتستخرج المعلومات منها باحتراف.</p>
+                <p>اختر أول درس من القائمة لبدء التعلم.</p>
+            </div>
+
+            <div id="lessonContent" class="lesson-content" hidden>
+                <div class="lesson-meta">
+                    <span id="lessonLevel"></span>
+                    <span id="lessonNumber"></span>
+                </div>
+
+                <h2 id="lessonTitle"></h2>
+                <div id="lessonBody" class="lesson-body"></div>
+
+                <div class="lesson-actions">
+                    <button id="completeBtn">إتمام الدرس ✓</button>
+                    <button id="nextBtn">الدرس التالي ←</button>
+                </div>
+            </div>
+
+            <section id="quizSection" class="quiz-section" hidden>
+                <h2>اختبارات الكورس</h2>
+                <p>اختبر معلوماتك بعد الانتهاء من الدروس.</p>
+                <div id="quizContainer"></div>
+            </section>
+
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>جميع الحقوق محفوظة © أكاديمية الطالب</p>
+</footer>
+
+<script src="sql-course.js"></script>
+</body>
+</html>

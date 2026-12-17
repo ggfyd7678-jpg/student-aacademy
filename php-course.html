@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تعلم PHP من الصفر إلى الاحتراف مع أكاديمية الطالب">
+    <title>كورس PHP | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="php-course.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <h2>🎓 أكاديمية الطالب</h2>
+        <a href="index.html" class="home-link">العودة للرئيسية ←</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <span class="course-label">مسار تطوير المواقع</span>
+        <h1>تعلم PHP من الصفر إلى الاحتراف</h1>
+        <p>
+            تعلم برمجة مواقع الويب من جهة الخادم،
+            وأنشئ مواقع تفاعلية وتطبيقات احترافية.
+        </p>
+        <div class="hero-stats">
+            <div><strong id="totalLessons">0</strong><span>درس</span></div>
+            <div><strong>10</strong><span>مستويات</span></div>
+            <div><strong>100%</strong><span>تعلم تدريجي</span></div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="progress-section">
+        <div class="progress-info">
+            <h3>تقدمك في الكورس</h3>
+            <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p id="completedText">أكملت 0 من 0 درس</p>
+    </section>
+
+    <div class="course-layout">
+
+        <aside class="sidebar">
+            <h3>📚 محتويات الكورس</h3>
+            <div id="levelsList"></div>
+        </aside>
+
+        <section class="lesson-area">
+
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-icon">🐘</div>
+                <h2>مرحبًا بك في كورس PHP</h2>
+                <p>
+                    ابدأ رحلتك في تعلم PHP خطوة بخطوة.
+                    اختر المستوى الأول من القائمة للبدء.
+                </p>
+            </div>
+
+            <article id="lessonContent" class="lesson-content" hidden>
+                <div class="lesson-meta">
+                    <span id="lessonLevel"></span>
+                    <span id="lessonNumber"></span>
+                </div>
+
+                <h2 id="lessonTitle"></h2>
+
+                <div id="lessonBody" class="lesson-body"></div>
+
+                <div class="lesson-actions">
+                    <button id="completeBtn">✓ إتمام الدرس</button>
+                    <button id="nextBtn">الدرس التالي ←</button>
+                </div>
+            </article>
+
+        </section>
+    </div>
+
+    <section id="quizSection" class="quiz-section"></section>
+
+</main>
+
+<footer>
+    <p>جميع الحقوق محفوظة © أكاديمية الطالب</p>
+</footer>
+
+<script src="php-course.js"></script>
+</body>
+</html>

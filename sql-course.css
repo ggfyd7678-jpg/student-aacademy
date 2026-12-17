@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fa;
+    color: #333;
+    line-height: 1.8;
+}
+
+.course-header {
+    background: #713d55;
+    color: white;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.course-header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link {
+    background: rgba(255,255,255,.15);
+    padding: 7px 14px;
+    border-radius: 8px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #713d55, #a46b83);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.level-badge {
+    background: rgba(255,255,255,.18);
+    padding: 7px 16px;
+    border-radius: 25px;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin: 20px 0 10px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.course-container {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.progress-card,
+.sidebar,
+.lesson-area {
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.06);
+}
+
+.progress-card {
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 12px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressBar {
+    height: 100%;
+    width: 0;
+    background: #713d55;
+    transition: width .3s;
+}
+
+#completedText {
+    color: #777;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.course-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.sidebar h2 {
+    color: #713d55;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.level-title {
+    background: #f7edf1;
+    color: #713d55;
+    padding: 10px;
+    margin-top: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.lesson-link {
+    display: block;
+    width: 100%;
+    border: none;
+    background: white;
+    text-align: right;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #444;
+}
+
+.lesson-link:hover,
+.lesson-link.active {
+    background: #f1e3e9;
+    color: #713d55;
+}
+
+.lesson-link.completed {
+    color: #218653;
+}
+
+.lesson-area {
+    min-height: 450px;
+}
+
+.welcome-screen {
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.welcome-icon {
+    font-size: 65px;
+}
+
+.welcome-screen h2 {
+    color: #713d55;
+    margin: 15px 0;
+}
+
+.lesson-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #713d55;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.lesson-content h2 {
+    color: #713d55;
+    margin-bottom: 18px;
+}
+
+.lesson-body {
+    font-size: 16px;
+}
+
+.lesson-body h3 {
+    color: #713d55;
+    margin: 20px 0 8px;
+}
+
+.lesson-body p {
+    margin-bottom: 12px;
+}
+
+.lesson-body ul,
+.lesson-body ol {
+    padding-right: 25px;
+    margin-bottom: 15px;
+}
+
+.lesson-body pre {
+    direction: ltr;
+    text-align: left;
+    background: #24242c;
+    color: #f4f4f4;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.lesson-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.lesson-actions button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #713d55;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.lesson-actions button:hover {
+    background: #542b3f;
+}
+
+.quiz-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #eee;
+}
+
+footer {
+    text-align: center;
+    background: #713d55;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 800px) {
+    .course-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero {
+        padding: 45px 15px;
+    }
+
+    .course-header {
+        padding: 14px;
+    }
+
+    .sidebar {
+        order: 1;
+    }
+
+    .lesson-area {
+        order: 2;
+    }
+}

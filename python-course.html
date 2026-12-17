@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="تعلم لغة Python من الصفر إلى الاحتراف في أكاديمية الطالب">
+    <title>كورس Python | أكاديمية الطالب</title>
+
+    <link rel="stylesheet" href="python-course.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="index.html" class="logo">🎓 أكاديمية الطالب</a>
+        <a href="index.html" class="back-link">العودة للرئيسية</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <span class="hero-label">مسار البرمجة الاحترافي</span>
+        <h1>🐍 تعلم Python من الصفر إلى الاحتراف</h1>
+        <p>
+            ابدأ رحلتك في عالم البرمجة، وتعلم كتابة البرامج
+            وبناء التطبيقات وتحليل البيانات والذكاء الاصطناعي.
+        </p>
+
+        <div class="hero-stats">
+            <div><strong id="totalLessons">0</strong><span>درس</span></div>
+            <div><strong>8</strong><span>مستويات</span></div>
+            <div><strong>مشاريع</strong><span>عملية</span></div>
+        </div>
+    </div>
+</section>
+
+<main class="container main-content">
+
+    <section class="progress-section">
+        <div class="progress-heading">
+            <h2>تقدمك في الكورس</h2>
+            <strong id="progressText">0%</strong>
+        </div>
+        <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <p id="completedText">أكملت 0 من 0 درس</p>
+    </section>
+
+    <div class="course-layout">
+
+        <aside class="sidebar">
+            <h2>محتويات الكورس</h2>
+            <div id="levelsList"></div>
+        </aside>
+
+        <section class="lesson-area">
+
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-icon">🐍</div>
+                <h2>أهلاً بك في كورس Python</h2>
+                <p>
+                    هذا الكورس يأخذك من أول خطوة في البرمجة
+                    حتى بناء مشروعات حقيقية.
+                </p>
+                <p>اختر أول درس من قائمة المستويات للبدء.</p>
+            </div>
+
+            <article id="lessonContent" class="lesson-content" hidden>
+                <div class="lesson-top">
+                    <span id="lessonLevel"></span>
+                    <span id="lessonNumber"></span>
+                </div>
+
+                <h2 id="lessonTitle"></h2>
+
+                <div id="lessonBody" class="lesson-body"></div>
+
+                <div class="lesson-actions">
+                    <button id="completeBtn" class="complete-btn">
+                        ✓ إتمام الدرس
+                    </button>
+                    <button id="nextBtn" class="next-btn">
+                        الدرس التالي ←
+                    </button>
+                </div>
+            </article>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="container">
+        <h3>أكاديمية الطالب</h3>
+        <p>تعلم اليوم، واصنع مستقبلك غداً.</p>
+        <p>جميع الحقوق محفوظة © 2026</p>
+    </div>
+</footer>
+
+<script src="python-course.js"></script>
+
+</body>
+</html>

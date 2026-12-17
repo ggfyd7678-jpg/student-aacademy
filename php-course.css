@@ -1,0 +1,314 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f5f6fa;
+    color: #202433;
+    line-height: 1.8;
+}
+
+.container {
+    width: 92%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.header {
+    background: #713d55;
+    color: white;
+    padding: 16px 0;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.header h2 {
+    font-size: 21px;
+}
+
+.home-link {
+    color: white;
+    text-decoration: none;
+    background: #ffffff20;
+    padding: 8px 15px;
+    border-radius: 8px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #713d55, #392536);
+    color: white;
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.course-label {
+    display: inline-block;
+    background: #ffffff20;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #f4eaf0;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stats strong {
+    font-size: 25px;
+    color: #ffc857;
+}
+
+.progress-section,
+.sidebar,
+.lesson-area,
+.quiz-section {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.progress-section {
+    margin: 30px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.progress-track {
+    background: #eee;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #713d55;
+    height: 100%;
+    width: 0%;
+    transition: .3s;
+}
+
+#completedText {
+    color: #777;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.course-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.sidebar h3 {
+    margin-bottom: 20px;
+}
+
+.level-title {
+    background: #f5eaf0;
+    color: #713d55;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+.lesson-link {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    text-align: right;
+    padding: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 7px;
+    margin: 4px 0;
+    color: #444;
+}
+
+.lesson-link:hover,
+.lesson-link.active {
+    background: #f5e5eb;
+    color: #713d55;
+}
+
+.lesson-link.completed {
+    color: #16834b;
+}
+
+.lesson-area {
+    min-height: 450px;
+}
+
+.welcome-screen {
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.welcome-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.welcome-screen p {
+    color: #777;
+    margin-top: 10px;
+}
+
+.lesson-content h2 {
+    color: #713d55;
+    margin: 20px 0;
+}
+
+.lesson-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #888;
+    font-size: 14px;
+}
+
+.lesson-body {
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.lesson-body h3 {
+    color: #713d55;
+    margin: 20px 0 8px;
+}
+
+.lesson-body p {
+    margin-bottom: 12px;
+}
+
+.lesson-body pre {
+    direction: ltr;
+    text-align: left;
+    background: #202433;
+    color: #f5f6fa;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.lesson-body code {
+    font-family: Consolas, monospace;
+}
+
+.lesson-body ul {
+    padding-right: 25px;
+    margin-bottom: 15px;
+}
+
+.lesson-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.lesson-actions button {
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+#completeBtn {
+    background: #16834b;
+    color: white;
+}
+
+#nextBtn {
+    background: #713d55;
+    color: white;
+}
+
+button:hover {
+    opacity: .88;
+}
+
+.quiz-section {
+    margin: 30px 0;
+}
+
+.quiz-section:empty {
+    display: none;
+}
+
+footer {
+    background: #202433;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 850px) {
+    .course-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero-stats {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .header-content {
+        flex-direction: column;
+    }
+
+    .progress-section,
+    .sidebar,
+    .lesson-area,
+    .quiz-section {
+        padding: 17px;
+    }
+
+    .lesson-actions button {
+        width: 100%;
+    }
+}
