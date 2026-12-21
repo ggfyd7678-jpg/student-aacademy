@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبر ذاكرتك | أكاديمية الطالب</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f4f2f7;
+    color: #292333;
+}
+
+header {
+    background: linear-gradient(135deg, #713d55, #39283f);
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+}
+
+header h1 {
+    font-size: 29px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #eee0e9;
+}
+
+.container {
+    width: 94%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 15px 8px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.stat strong {
+    display: block;
+    color: #713d55;
+    font-size: 23px;
+    margin-top: 7px;
+}
+
+.game-box {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+.info {
+    text-align: center;
+    margin-bottom: 18px;
+    line-height: 1.8;
+    color: #666;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.card {
+    min-height: 105px;
+    border: 2px solid #eee5eb;
+    background: #faf8fb;
+    border-radius: 12px;
+    cursor: pointer;
+    padding: 10px 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.6;
+    transition: .2s;
+    user-select: none;
+    overflow-wrap: anywhere;
+}
+
+.card.hidden {
+    background: linear-gradient(135deg, #713d55, #39283f);
+    color: white;
+    font-size: 29px;
+    border-color: #713d55;
+}
+
+.card.hidden:hover {
+    transform: translateY(-3px);
+}
+
+.card.open {
+    background: #f2e7ee;
+    color: #713d55;
+    border-color: #713d55;
+}
+
+.card.matched {
+    background: #e3f5e9;
+    color: #176b43;
+    border-color: #a7d9b7;
+    cursor: default;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+button {
+    border: none;
+    padding: 12px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #713d55;
+    color: white;
+}
+
+.secondary {
+    background: #eee8ed;
+    color: #713d55;
+}
+
+.result {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    background: #e3f5e9;
+    color: #176b43;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+@media(max-width: 550px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .game-box {
+        padding: 12px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+
+    .card {
+        min-height: 95px;
+        font-size: 12px;
+        padding: 6px 3px;
+    }
+
+    .card.hidden {
+        font-size: 25px;
+    }
+
+    .stat strong {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎯 اختبر ذاكرتك</h1>
+    <p>طابق المصطلحات البرمجية مع معانيها واجمع النقاط!</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat">
+            النقاط
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            المحاولات
+            <strong id="moves">0</strong>
+        </div>
+
+        <div class="stat">
+            الوقت
+            <strong id="timer">00:00</strong>
+        </div>
+    </div>
+
+    <div class="game-box">
+
+        <div class="info">
+            اضغط على بطاقتين في كل مرة.
+            <br>
+            حاول مطابقة المصطلح مع معناه بأقل عدد من المحاولات.
+        </div>
+
+        <div class="cards" id="cards"></div>
+
+        <div class="result" id="result"></div>
+
+        <div class="buttons">
+            <button class="primary" onclick="restartGame()">
+                🔄 إعادة اللعب
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    أكاديمية الطالب © 2026
+</footer>
+
+<script>
+
+
+const originalCards = [
+
+    // HTML
+    ["HTML", "لغة بناء هيكل صفحات الويب"],
+    ["<h1>", "وسم إنشاء عنوان رئيسي"],
+    ["<p>", "وسم كتابة فقرة نصية"],
+    ["<a>", "وسم إنشاء رابط"],
+    ["<img>", "وسم إضافة صورة"],
+
+    // CSS
+    ["CSS", "لغة تنسيق صفحات الويب"],
+    ["color", "خاصية تغيير لون النص"],
+    ["background", "خاصية تحديد خلفية العنصر"],
+    ["margin", "المسافة الخارجية للعنصر"],
+    ["padding", "المسافة الداخلية للعنصر"],
+
+    // JavaScript
+    ["JavaScript", "لغة إضافة التفاعل للمواقع"],
+    ["let", "كلمة تعريف متغير قابل للتغيير"],
+    ["function", "تعريف دالة لتنفيذ مهمة"],
+    ["if", "تنفيذ أوامر عند تحقق شرط"],
+    ["for", "حلقة لتكرار تنفيذ الأوامر"]
+
+];
+
+
+let cards = [];
+let firstCard = null;
+let secondCard = null;
+let locked = false;
+let matchedPairs = 0;
+let moves = 0;
+let score = 0;
+let seconds = 0;
+let timerInterval = null;
+let started = false;
+let completed = false;
+
+const cardsContainer = document.getElementById("cards");
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function prepareCards() {
+
+    cards = [];
+
+    originalCards.forEach((pair, index) => {
+
+        cards.push({
+            id: index,
+            text: pair[0],
+            pairId: index
+        });
+
+        cards.push({
+            id: index + 100,
+            text: pair[1],
+            pairId: index
+        });
+
+    });
+
+    cards = shuffle(cards);
+
+}
+
+function startTimer() {
+
+    if (started) return;
+
+    started = true;
+
+    timerInterval = setInterval(() => {
+
+        seconds++;
+
+        let minutes = Math.floor(seconds / 60);
+        let remaining = seconds % 60;
+
+        document.getElementById("timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(remaining).padStart(2, "0");
+
+    }, 1000);
+
+}
+
+function drawCards() {
+
+    cardsContainer.innerHTML = "";
+
+    cards.forEach((card, index) => {
+
+        const element = document.createElement("div");
+
+        element.className = "card hidden";
+        element.textContent = "?";
+
+        element.addEventListener("click", () => {
+            selectCard(index, element);
+        });
+
+        cardsContainer.appendChild(element);
+
+    });
+
+}
+
+function selectCard(index, element) {
+
+    if (locked || completed) return;
+
+    if (
+        element.classList.contains("matched") ||
+        element.classList.contains("open")
+    ) return;
+
+    startTimer();
+
+    element.classList.remove("hidden");
+    element.classList.add("open");
+    element.textContent = cards[index].text;
+
+    if (firstCard === null) {
+
+        firstCard = {
+            index: index,
+            element: element
+        };
+
+        return;
+    }
+
+    secondCard = {
+        index: index,
+        element: element
+    };
+
+    moves++;
+
+    document.getElementById("moves").textContent = moves;
+
+    checkMatch();
+
+}
+
+function checkMatch() {
+
+    locked = true;
+
+    const first = cards[firstCard.index];
+    const second = cards[secondCard.index];
+
+    if (first.pairId === second.pairId) {
+
+        firstCard.element.classList.remove("open");
+        firstCard.element.classList.add("matched");
+
+        secondCard.element.classList.remove("open");
+        secondCard.element.classList.add("matched");
+
+        score += 10;
+        matchedPairs++;
+
+        document.getElementById("score").textContent = score;
+
+        resetSelection();
+
+        if (matchedPairs === originalCards.length) {
+            finishGame();
+        }
+
+    } else {
+
+        score = Math.max(0, score - 2);
+
+        document.getElementById("score").textContent = score;
+
+        setTimeout(() => {
+
+            firstCard.element.classList.remove("open");
+            firstCard.element.classList.add("hidden");
+            firstCard.element.textContent = "?";
+
+            secondCard.element.classList.remove("open");
+            secondCard.element.classList.add("hidden");
+            secondCard.element.textContent = "?";
+
+            resetSelection();
+
+        }, 900);
+
+    }
+
+}
+
+function resetSelection() {
+
+    firstCard = null;
+    secondCard = null;
+    locked = false;
+
+}
+
+function finishGame() {
+
+    completed = true;
+
+    clearInterval(timerInterval);
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h2>🏆 مبروك! أكملت اللعبة</h2>
+        <p>النقاط: ${score}</p>
+        <p>عدد المحاولات: ${moves}</p>
+        <p>الوقت: ${document.getElementById("timer").textContent}</p>
+        <p>أنت بطل الذاكرة البرمجية!</p>
+    `;
+
+}
+
+function restartGame() {
+
+    clearInterval(timerInterval);
+
+    firstCard = null;
+    secondCard = null;
+    locked = false;
+    matchedPairs = 0;
+    moves = 0;
+    score = 0;
+    seconds = 0;
+    started = false;
+    completed = false;
+
+    document.getElementById("score").textContent = "0";
+    document.getElementById("moves").textContent = "0";
+    document.getElementById("timer").textContent = "00:00";
+    document.getElementById("result").style.display = "none";
+
+    prepareCards();
+    drawCards();
+
+}
+
+prepareCards();
+drawCards();
+
+</script>
+
+</body>
+</html>

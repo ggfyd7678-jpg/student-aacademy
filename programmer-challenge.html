@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي المبرمج | أكاديمية الطالب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,Arial,sans-serif;background:linear-gradient(135deg,#10172a,#202d48);color:#fff;min-height:100vh;padding:20px}
+.container{max-width:850px;margin:30px auto}
+header{text-align:center;margin-bottom:30px}
+header h1{font-size:34px;color:#62d6ff;margin-bottom:10px}
+header p{color:#bdc9dc;line-height:1.8}
+.screen{background:#fff;color:#222;padding:30px;border-radius:20px;box-shadow:0 10px 35px #0005}
+.hidden{display:none!important}
+.start-screen{text-align:center}
+.start-screen h2{color:#263c5d;margin-bottom:12px}
+.start-screen p{color:#666;margin-bottom:25px;line-height:1.8}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.level-btn{padding:18px 8px;border:2px solid #ddd;border-radius:12px;background:#fff;cursor:pointer;font-size:17px;font-weight:bold;transition:.2s}
+.level-btn:hover,.level-btn.selected{border-color:#168cce;background:#e6f7ff;transform:translateY(-3px)}
+.main-btn{background:linear-gradient(135deg,#087fc1,#16b8db);color:#fff;border:0;padding:14px 30px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;transition:.2s}
+.main-btn:hover{transform:scale(1.04)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#edf6ff;color:#16466d;text-align:center;padding:15px 5px;border-radius:12px;font-weight:bold}
+.progress{height:10px;background:#ddd;border-radius:20px;overflow:hidden;margin-bottom:25px}
+.progress-bar{width:0;height:100%;background:#12a7d9;transition:.3s}
+.category{display:inline-block;background:#dff5ff;color:#087fc1;padding:8px 16px;border-radius:20px;font-weight:bold;margin-bottom:15px}
+.question-box h2{font-size:22px;line-height:1.7;margin-bottom:20px}
+.code-box{direction:ltr;text-align:left;background:#172238;color:#7de5ff;padding:18px;border-radius:12px;overflow-x:auto;margin-bottom:20px;font-size:16px;line-height:1.7;white-space:pre-wrap}
+.answers{display:grid;gap:12px}
+.answer-btn{background:#f3f6fa;border:2px solid #dce3ec;padding:15px;border-radius:12px;cursor:pointer;text-align:right;font-size:16px;transition:.2s;color:#222;line-height:1.6}
+.answer-btn:hover:not(:disabled){border-color:#168cce;background:#eaf7ff}
+.answer-btn:disabled{cursor:default}
+.answer-btn.correct{background:#d9f9e3;border-color:#20a45b}
+.answer-btn.wrong{background:#ffe0e0;border-color:#e34d4d}
+.feedback{margin:20px 0;font-weight:bold;font-size:16px;line-height:1.8}
+.next-area{text-align:center;margin-top:15px}
+.result-screen{text-align:center}
+.result-screen h2{color:#087fc1;margin-bottom:20px;font-size:30px}
+.final-score{font-size:45px;color:#119c64;font-weight:bold;margin:20px}
+.result-screen p{line-height:2;margin-bottom:25px}
+.small-note{font-size:14px;color:#718096;margin-top:15px}
+@media(max-width:600px){body{padding:12px}.container{margin:15px auto}.screen{padding:20px 15px}header h1{font-size:27px}.levels{grid-template-columns:1fr}.question-box h2{font-size:19px}.stats{font-size:13px}}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<header>
+<h1>💻 تحدي المبرمج</h1>
+<p>اختبر مهاراتك في HTML وCSS وJavaScript وتحدى نفسك!</p>
+</header>
+
+<section class="screen start-screen" id="startScreen">
+<h2>🚀 مستعد للتحدي؟</h2>
+<p>كل مستوى يحتوي على 30 سؤالًا، وفي كل محاولة ستظهر لك 15 سؤالًا مختلفة بترتيب عشوائي.</p>
+
+<div class="levels">
+<button class="level-btn selected" data-level="easy">🟢 مبتدئ</button>
+<button class="level-btn" data-level="medium">🟡 متوسط</button>
+<button class="level-btn" data-level="hard">🔴 محترف</button>
+</div>
+
+<button class="main-btn" id="startBtn">ابدأ التحدي 🎮</button>
+<div class="small-note">15 سؤالًا في كل محاولة • 20 ثانية لكل سؤال</div>
+</section>
+
+<section class="screen hidden" id="gameScreen">
+<div class="stats">
+<div class="stat">⭐ النقاط: <span id="score">0</span></div>
+<div class="stat">⏱️ الوقت: <span id="timer">20</span></div>
+<div class="stat">❓ السؤال: <span id="number">1</span>/15</div>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="question-box">
+<span class="category" id="category">HTML</span>
+<h2 id="question">السؤال يظهر هنا</h2>
+<pre class="code-box hidden" id="codeBox"><code id="codeText"></code></pre>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<div class="next-area">
+<button class="main-btn hidden" id="nextBtn">السؤال التالي ←</button>
+</div>
+</div>
+</section>
+
+<section class="screen result-screen hidden" id="resultScreen">
+<h2>🏆 انتهى التحدي!</h2>
+<p>هذه نتيجتك النهائية في المحاولة:</p>
+<div class="final-score"><span id="finalScore">0</span> / 100</div>
+<p id="resultMessage"></p>
+<button class="main-btn" id="restartBtn">🔄 العب مرة أخرى</button>
+</section>
+
+</div>
+
+<script>
+const questions = [
+
+/* ===== مبتدئ: 30 سؤالًا ===== */
+
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإنشاء عنوان رئيسي؟",code:"",answers:["<p>","<h1>","<img>","<br>"],correct:1,explanation:"الوسم h1 يُستخدم لإنشاء عنوان رئيسي."},
+{level:"easy",category:"CSS",question:"ما الخاصية المستخدمة لتغيير لون النص؟",code:"",answers:["background","margin","color","padding"],correct:2,explanation:"خاصية color مسؤولة عن لون النص."},
+{level:"easy",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(5 + 3);",answers:["53","8","15","خطأ"],correct:1,explanation:"عملية الجمع 5 + 3 نتيجتها 8."},
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإضافة صورة؟",code:"",answers:["<a>","<div>","<img>","<h2>"],correct:2,explanation:"الوسم img يُستخدم لإضافة الصور."},
+{level:"easy",category:"CSS",question:"ما الخاصية التي تغير لون خلفية العنصر؟",code:"",answers:["color","background-color","font-size","border"],correct:1,explanation:"background-color تحدد لون خلفية العنصر."},
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإنشاء فقرة نصية؟",code:"",answers:["<h1>","<p>","<img>","<a>"],correct:1,explanation:"الوسم p يُستخدم لكتابة فقرة."},
+{level:"easy",category:"CSS",question:"ما الخاصية المستخدمة لتكبير حجم الخط؟",code:"",answers:["font-size","text-color","margin","width"],correct:0,explanation:"font-size تتحكم في حجم الخط."},
+{level:"easy",category:"JavaScript",question:"ما ناتج المقارنة؟",code:"console.log(10 > 5);",answers:["false","true","10","5"],correct:1,explanation:"10 أكبر من 5، لذلك النتيجة true."},
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإنشاء رابط؟",code:"",answers:["<link>","<a>","<p>","<button>"],correct:1,explanation:"الوسم a ينشئ رابطًا."},
+{level:"easy",category:"CSS",question:"ماذا تفعل الخاصية margin؟",code:"",answers:["تغيير لون النص","تحديد المسافة الخارجية","تحديد حجم الخط","إضافة صورة"],correct:1,explanation:"margin تحدد المسافة الخارجية حول العنصر."},
+{level:"easy",category:"JavaScript",question:"أي كلمة نستخدمها لتعريف متغير قابل لإعادة التغيير؟",code:"",answers:["let","const","style","varname"],correct:0,explanation:"let تعرّف متغيرًا يمكن تغيير قيمته."},
+{level:"easy",category:"HTML",question:"ما الخاصية التي تكتب داخل وسم الرابط لتحديد وجهته؟",code:"",answers:["src","href","alt","width"],correct:1,explanation:"href تحدد عنوان الصفحة أو الرابط."},
+{level:"easy",category:"CSS",question:"أي قيمة تجعل النص عريضًا؟",code:"font-weight: ____;",answers:["small","bold","center","italic"],correct:1,explanation:"القيمة bold تجعل الخط عريضًا."},
+{level:"easy",category:"JavaScript",question:"ما ناتج الكود؟",code:'console.log("Hello");',answers:["Hello","hello","خطأ","undefined"],correct:0,explanation:"يتم طباعة النص Hello كما هو."},
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإنشاء قائمة غير مرتبة؟",code:"",answers:["<ol>","<ul>","<li>","<table>"],correct:1,explanation:"ul تنشئ قائمة غير مرتبة."},
+{level:"easy",category:"CSS",question:"ما الخاصية التي تضيف حدودًا للعنصر؟",code:"",answers:["border","display","font","float"],correct:0,explanation:"border تضيف حدًا حول العنصر."},
+{level:"easy",category:"JavaScript",question:"أي علامة تُستخدم لكتابة تعليق من سطر واحد؟",code:"",answers:["<!-- -->","//","**","##"],correct:1,explanation:"الشرطة المزدوجة // تبدأ تعليقًا من سطر واحد."},
+{level:"easy",category:"HTML",question:"ما الوسم الذي ينشئ سطرًا جديدًا؟",code:"",answers:["<hr>","<br>","<p>","<head>"],correct:1,explanation:"br ينقل المحتوى إلى سطر جديد."},
+{level:"easy",category:"CSS",question:"أي خاصية تجعل النص في المنتصف؟",code:"",answers:["text-align: center","font-size: center","margin-color: center","position: text"],correct:0,explanation:"text-align: center توسيط النص."},
+{level:"easy",category:"JavaScript",question:"ما ناتج الكود؟",code:"let age = 16;\nconsole.log(age);",answers:["age","16","undefined","خطأ"],correct:1,explanation:"قيمة المتغير age هي 16."},
+{level:"easy",category:"HTML",question:"ما الوسم الذي يحتوي معلومات الصفحة غير الظاهرة عادةً؟",code:"",answers:["<body>","<head>","<footer>","<main>"],correct:1,explanation:"head يحتوي بيانات الصفحة والروابط."},
+{level:"easy",category:"CSS",question:"أي خاصية تغيّر نوع الخط؟",code:"",answers:["font-family","font-size","font-weight","line-height"],correct:0,explanation:"font-family تحدد عائلة الخط."},
+{level:"easy",category:"JavaScript",question:"أي دالة تعرض رسالة في نافذة منبثقة؟",code:"",answers:["alert()","printPage()","showHTML()","writeCSS()"],correct:0,explanation:"alert() تعرض نافذة تنبيه."},
+{level:"easy",category:"HTML",question:"ما الوسم الذي يمثل محتوى الصفحة الظاهر؟",code:"",answers:["<head>","<body>","<title>","<meta>"],correct:1,explanation:"المحتوى الظاهر يوضع داخل body."},
+{level:"easy",category:"CSS",question:"ما معنى display: none؟",code:"",answers:["إظهار العنصر","إخفاء العنصر وإزالته من التخطيط","توسيط العنصر","تكبير العنصر"],correct:1,explanation:"display:none يخفي العنصر ولا يترك له مساحة."},
+{level:"easy",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(4 * 2);",answers:["6","8","42","2"],correct:1,explanation:"4 مضروبة في 2 تساوي 8."},
+{level:"easy",category:"HTML",question:"ما الوسم المستخدم لإنشاء زر؟",code:"",answers:["<button>","<inputtext>","<click>","<btn>"],correct:0,explanation:"button هو الوسم الصحيح لإنشاء زر."},
+{level:"easy",category:"CSS",question:"أي وحدة تعني بكسل؟",code:"",answers:["%","em","px","rem"],correct:2,explanation:"px وحدة قياس بالبكسل."},
+{level:"easy",category:"JavaScript",question:"ما الكلمة المستخدمة لتنفيذ شرط؟",code:"",answers:["if","for","function","return"],correct:0,explanation:"if تُستخدم لتنفيذ كود عند تحقق شرط."},
+{level:"easy",category:"HTML",question:"أي وسم يمثل عنوان الصفحة في تبويب المتصفح؟",code:"",answers:["<h1>","<title>","<header>","<caption>"],correct:1,explanation:"النص داخل title يظهر في تبويب المتصفح."},
+
+/* ===== متوسط: 30 سؤالًا ===== */
+
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:"let x = 10;\nx = x + 5;\nconsole.log(x);",answers:["10","15","5","105"],correct:1,explanation:"أُضيف 5 إلى 10 فأصبحت القيمة 15."},
+{level:"medium",category:"HTML",question:"ما الخاصية التي تحدد مسار الصورة؟",code:'<img ______="photo.jpg">',answers:["href","src","link","alt"],correct:1,explanation:"src تحدد مسار ملف الصورة."},
+{level:"medium",category:"CSS",question:"ماذا تفعل display: flex؟",code:"",answers:["تغيير لون النص","إخفاء العنصر","إنشاء تخطيط مرن للعناصر","تغيير حجم الخط"],correct:2,explanation:"Flexbox يساعد على ترتيب العناصر وتوزيعها."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:'let age = 20;\nif (age >= 18) {\n console.log("مسموح");\n} else {\n console.log("غير مسموح");\n}',answers:["غير مسموح","مسموح","20","خطأ"],correct:1,explanation:"20 أكبر من أو يساوي 18، لذلك تظهر مسموح."},
+{level:"medium",category:"HTML",question:"ما الفرق الأساسي بين id وclass؟",code:"",answers:["لا يوجد فرق","id للصور فقط","id يميز عنصرًا وclass يمكن تكراره","class يستخدم في JavaScript فقط"],correct:2,explanation:"id يُفترض أن يكون فريدًا، أما class فيمكن تكراره."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:'let names = ["Ali", "Omar", "Sara"];\nconsole.log(names[1]);',answers:["Ali","Omar","Sara","undefined"],correct:1,explanation:"الفهرس 1 يشير إلى العنصر الثاني Omar."},
+{level:"medium",category:"CSS",question:"ما وظيفة justify-content؟",code:"display: flex;\njustify-content: center;",answers:["تغيير لون الخلفية","توسيط العناصر على المحور الرئيسي","تكبير الخط","إخفاء العناصر"],correct:1,explanation:"تتحكم في توزيع العناصر على المحور الرئيسي."},
+{level:"medium",category:"HTML",question:"ما الوسم المستخدم لإنشاء حقل إدخال؟",code:"",answers:["<input>","<section>","<footer>","<strong>"],correct:0,explanation:"input ينشئ حقول إدخال البيانات."},
+{level:"medium",category:"JavaScript",question:"ما ناتج المقارنة؟",code:'console.log(5 === "5");',answers:["true","false","5","خطأ"],correct:1,explanation:"=== تقارن القيمة والنوع؛ الرقم ليس نصًا."},
+{level:"medium",category:"CSS",question:"ما الخاصية التي تتحكم في المسافة الداخلية؟",code:"",answers:["margin","padding","border","position"],correct:1,explanation:"padding تحدد المسافة بين المحتوى والحدود."},
+{level:"medium",category:"HTML",question:"ما الوسم الدلالي المناسب للمحتوى الرئيسي؟",code:"",answers:["<main>","<small>","<span>","<br>"],correct:0,explanation:"main يحدد المحتوى الرئيسي للصفحة."},
+{level:"medium",category:"CSS",question:"ما وظيفة border-radius؟",code:"",answers:["تدوير زوايا العنصر","إضافة ظل","تغيير الخط","تحديد العرض"],correct:0,explanation:"border-radius تجعل زوايا العنصر مستديرة."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:"for (let i = 0; i < 3; i++) {\n console.log(i);\n}",answers:["1 ثم 2 ثم 3","0 ثم 1 ثم 2","0 ثم 1 ثم 2 ثم 3","3 فقط"],correct:1,explanation:"تبدأ i من صفر وتتوقف قبل الوصول إلى 3."},
+{level:"medium",category:"HTML",question:"ما فائدة الخاصية required في input؟",code:'<input type="text" required>',answers:["جعل الحقل اختياريًا","إلزام المستخدم بإدخال قيمة","إخفاء الحقل","تغيير لون الحقل"],correct:1,explanation:"required تمنع إرسال النموذج إذا كان الحقل فارغًا."},
+{level:"medium",category:"CSS",question:"أي خاصية تتحكم في ترتيب العنصر داخل Flexbox؟",code:"",answers:["order","z-index فقط","font-order","item-index"],correct:0,explanation:"order يغير ترتيب العنصر داخل حاوية Flexbox."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:'let x = "5";\nconsole.log(Number(x) + 2);',answers:["52","7","5","NaN"],correct:1,explanation:"Number يحول النص إلى رقم، ثم تتم عملية الجمع."},
+{level:"medium",category:"HTML",question:"أي خاصية تفتح الرابط في تبويب جديد؟",code:'<a href="page.html" target="_____">',answers:["_self","_blank","_top","_parent"],correct:1,explanation:"target=_blank يفتح الرابط في تبويب جديد."},
+{level:"medium",category:"CSS",question:"ما وظيفة position: fixed؟",code:"",answers:["تثبيت العنصر بالنسبة لنافذة العرض","إخفاء العنصر","تحويله إلى Flex","تغيير لونه"],correct:0,explanation:"العنصر الثابت يبقى في موضعه بالنسبة لنافذة العرض."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:"function add(a, b) {\n return a + b;\n}\nconsole.log(add(3, 4));",answers:["34","7","12","undefined"],correct:1,explanation:"الدالة تجمع 3 و4 وتعيد 7."},
+{level:"medium",category:"HTML",question:"ما الوسم المستخدم لربط ملف CSS خارجي؟",code:"",answers:["<script>","<style>","<link>","<css>"],correct:2,explanation:"link يربط ملف CSS داخل head."},
+{level:"medium",category:"CSS",question:"ماذا تعني الوحدة rem غالبًا؟",code:"",answers:["نسبة إلى حجم خط العنصر الأب","نسبة إلى حجم خط العنصر الجذر","بكسل ثابت","نسبة إلى عرض الشاشة"],correct:1,explanation:"rem تعتمد على حجم خط العنصر الجذر html."},
+{level:"medium",category:"JavaScript",question:"أي طريقة تضيف عنصرًا في نهاية المصفوفة؟",code:"",answers:["pop()","shift()","push()","slice()"],correct:2,explanation:"push تضيف عنصرًا إلى نهاية المصفوفة."},
+{level:"medium",category:"HTML",question:"ما فائدة label في النماذج؟",code:"",answers:["ربط وصف بحقل إدخال","إضافة صورة","إنشاء جدول","تشغيل JavaScript"],correct:0,explanation:"label يوفر تسمية لحقل النموذج ويمكن ربطه به."},
+{level:"medium",category:"CSS",question:"أي خاصية تضيف ظلًا للصندوق؟",code:"",answers:["text-shadow","box-shadow","shadow-box","filter-text"],correct:1,explanation:"box-shadow تضيف ظلًا حول صندوق العنصر."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:'console.log("5" + 2);',answers:["7","52","خطأ","NaN"],correct:1,explanation:"عند استخدام + مع نص يحدث دمج للنصوص."},
+{level:"medium",category:"HTML",question:"أي وسم ينشئ صفًا في جدول HTML؟",code:"",answers:["<td>","<tr>","<th>","<table-row>"],correct:1,explanation:"tr ينشئ صفًا داخل الجدول."},
+{level:"medium",category:"CSS",question:"ما وظيفة media query؟",code:"",answers:["تشغيل صوت","تطبيق تنسيقات حسب خصائص الشاشة","إنشاء قاعدة بيانات","إضافة رابط"],correct:1,explanation:"Media queries تساعد في تصميم صفحات متجاوبة."},
+{level:"medium",category:"JavaScript",question:"ما ناتج الكود؟",code:"let x = 8;\nconsole.log(x % 3);",answers:["2","3","2.6","0"],correct:0,explanation:"باقي قسمة 8 على 3 يساوي 2."},
+{level:"medium",category:"HTML",question:"ما قيمة type المناسبة لحقل بريد إلكتروني؟",code:'<input type="_____">',answers:["text-email","mail","email","letter"],correct:2,explanation:"type=email يخصص الحقل لإدخال البريد الإلكتروني."},
+{level:"medium",category:"CSS",question:"أي خاصية تتحكم في شفافية العنصر؟",code:"",answers:["opacity","visibility-color","transparent","alpha"],correct:0,explanation:"opacity تحدد درجة شفافية العنصر من 0 إلى 1."},
+
+/* ===== محترف: 30 سؤالًا ===== */
+
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"let x = 5;\nconsole.log(x++);\nconsole.log(x);",answers:["6 ثم 6","5 ثم 6","5 ثم 5","6 ثم 5"],correct:1,explanation:"x++ تعيد القيمة القديمة أولًا ثم تزيد المتغير."},
+{level:"hard",category:"CSS",question:"أي عنصر يأخذ اللون الأحمر؟",code:".box { color: blue; }\n#item { color: red; }",answers:["العنصر ذو class box","العنصر ذو id item","كل العناصر","لا شيء"],correct:1,explanation:"محدد id أعلى specificity من محدد class."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(typeof []);",answers:["array","object","undefined","number"],correct:1,explanation:"typeof للمصفوفة يعيد object في JavaScript."},
+{level:"hard",category:"HTML",question:"ما فائدة الخاصية alt في الصورة؟",code:'<img src="photo.jpg" alt="صورة طالب">',answers:["تغيير حجم الصورة","إضافة رابط","توفير وصف بديل للصورة","تغيير لون الصورة"],correct:2,explanation:"alt تقدم وصفًا بديلًا وتساعد تقنيات قراءة الشاشة."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:'console.log(2 + "3");',answers:["5","23","خطأ","undefined"],correct:1,explanation:"يتم تحويل الرقم إلى نص وتُدمج القيمتان."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"let x = 2;\nlet y = x * 3;\nconsole.log(y + 1);",answers:["6","7","5","8"],correct:1,explanation:"2 × 3 تساوي 6، ثم نضيف 1 فيكون الناتج 7."},
+{level:"hard",category:"CSS",question:"أي محدد له الأولوية الأعلى؟",code:"",answers:["p",".title","#header","*"],correct:2,explanation:"محدد id أعلى specificity من class واسم العنصر."},
+{level:"hard",category:"HTML",question:"ما فائدة وسم main؟",code:"",answers:["إنشاء قائمة","تحديد المحتوى الرئيسي","إضافة صورة","إنشاء رابط"],correct:1,explanation:"main يحدد المحتوى الرئيسي الفريد للصفحة."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:'let x = 0;\nif (x) {\n console.log("A");\n} else {\n console.log("B");\n}',answers:["A","B","0","undefined"],correct:1,explanation:"الصفر قيمة falsy، لذلك ينفذ فرع else."},
+{level:"hard",category:"CSS",question:"ماذا تعني box-sizing: border-box؟",code:"",answers:["إخفاء الحدود","احتساب padding وborder ضمن العرض والارتفاع","إزالة المسافات الخارجية","تغيير لون الحدود"],correct:1,explanation:"العرض والارتفاع يشملان المحتوى والحشو والحدود."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(Boolean(''));\nconsole.log(Boolean('hi'));",answers:["true ثم false","false ثم true","false ثم false","true ثم true"],correct:1,explanation:"النص الفارغ falsy، والنص غير الفارغ truthy."},
+{level:"hard",category:"CSS",question:"ما وظيفة z-index؟",code:"",answers:["تحديد ترتيب تراكب العناصر","تحديد عرض الصفحة","تغيير نوع الخط","تحديد سرعة الحركة"],correct:0,explanation:"z-index يتحكم في ترتيب العناصر المتداخلة."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"const nums = [1, 2, 3];\nconst result = nums.map(n => n * 2);\nconsole.log(result[1]);",answers:["1","2","4","6"],correct:2,explanation:"المصفوفة الناتجة [2,4,6] والعنصر عند الفهرس 1 هو 4."},
+{level:"hard",category:"HTML",question:"ما فائدة السمة defer في script؟",code:'<script src="app.js" defer><\/script>',answers:["تشغيل الملف قبل تحليل HTML","تأجيل تنفيذ السكربت حتى يكتمل تحليل HTML","حذف الملف بعد التشغيل","منع تحميل JavaScript"],correct:1,explanation:"defer يسمح بتحميل الملف مع تحليل HTML وتنفيذه بعد اكتمال التحليل."},
+{level:"hard",category:"CSS",question:"ما الفرق بين visibility: hidden وdisplay: none؟",code:"",answers:["لا فرق","الأولى تحتفظ بمساحة العنصر والثانية لا","الثانية تحتفظ بالمساحة","كلتاهما تحذفان العنصر من HTML"],correct:1,explanation:"visibility:hidden يخفي العنصر مع بقاء مساحته."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(0 == false);\nconsole.log(0 === false);",answers:["true ثم true","false ثم false","true ثم false","false ثم true"],correct:2,explanation:"== تسمح بالتحويل النوعي، أما === فتقارن النوع والقيمة."},
+{level:"hard",category:"HTML",question:"ما فائدة aria-label؟",code:'<button aria-label="إغلاق">×</button>',answers:["تغيير شكل الزر","توفير اسم يمكن للتقنيات المساعدة قراءته","إرسال النموذج","إخفاء الزر"],correct:1,explanation:"aria-label تضيف تسمية وصفية لقارئات الشاشة."},
+{level:"hard",category:"CSS",question:"أي تصريح يجعل العنصر Grid container؟",code:"",answers:["position: grid","display: grid","grid: true","layout: grid"],correct:1,explanation:"display:grid ينشئ حاوية CSS Grid."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"const user = {name: 'Ali'};\nconsole.log(user.age);",answers:["null","0","undefined","خطأ دائمًا"],correct:2,explanation:"الخاصية age غير موجودة، لذا قيمتها undefined."},
+{level:"hard",category:"JavaScript",question:"ما وظيفة addEventListener؟",code:"",answers:["إضافة تنسيق CSS","ربط مستمع لحدث بعنصر","إنشاء عنصر HTML تلقائيًا","حذف حدث من المتصفح"],correct:1,explanation:"تربط دالة بحدث مثل click أو submit."},
+{level:"hard",category:"CSS",question:"ما وظيفة flex-wrap: wrap؟",code:"",answers:["منع العناصر من الظهور","السماح بانتقال العناصر إلى سطر جديد","عكس اتجاه النص","توسيط النص رأسيًا"],correct:1,explanation:"تسمح للعناصر بالانتقال إلى أسطر متعددة عند ضيق المساحة."},
+{level:"hard",category:"HTML",question:"أي عنصر يناسب محتوى مستقلًا قابلًا لإعادة الاستخدام؟",code:"",answers:["<article>","<br>","<span>","<b>"],correct:0,explanation:"article يمثل محتوى مستقلًا مثل مقال أو منشور."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log([1, 2, 3].filter(n => n > 1).length);",answers:["1","2","3","undefined"],correct:1,explanation:"filter يحتفظ بالعددين 2 و3، وطول الناتج 2."},
+{level:"hard",category:"CSS",question:"ما وظيفة pseudo-class :hover؟",code:"",answers:["تنسيق العنصر عند مرور المؤشر فوقه","إخفاء العنصر دائمًا","تنسيق أول حرف فقط","إضافة عنصر HTML"],correct:0,explanation:":hover تطبق التنسيق عندما يكون المؤشر فوق العنصر."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"let a = [10, 20];\na.push(30);\nconsole.log(a.length);",answers:["2","3","30","undefined"],correct:1,explanation:"push تضيف عنصرًا جديدًا، فيصبح طول المصفوفة 3."},
+{level:"hard",category:"HTML",question:"ما فائدة السمة for في عنصر label؟",code:'<label for="email">البريد</label>\n<input id="email">',answers:["ربط label بحقل يحمل id مطابقًا","إرسال البيانات تلقائيًا","تغيير نوع الحقل","إخفاء النص"],correct:0,explanation:"for تربط التسمية بعنصر النموذج الذي يحمل id نفسه."},
+{level:"hard",category:"CSS",question:"ماذا تفعل minmax(200px, 1fr) في Grid؟",code:"grid-template-columns: repeat(3, minmax(200px, 1fr));",answers:["عرض ثابت 200px فقط","حد أدنى 200px مع إمكانية التمدد","إخفاء الأعمدة","إنشاء صفين"],correct:1,explanation:"minmax تحدد حدًا أدنى وأقصى مرنًا لحجم المسار."},
+{level:"hard",category:"JavaScript",question:"ما ناتج الكود؟",code:"console.log(typeof null);",answers:["null","object","undefined","boolean"],correct:1,explanation:"typeof null يعيد object لأسباب تاريخية في JavaScript."},
+{level:"hard",category:"HTML",question:"أي عنصر يربط ملف JavaScript خارجيًا؟",code:'<script src="app.js"><\/script>',answers:["script","link","style","javascript"],correct:0,explanation:"script هو العنصر المستخدم لإضافة أو ربط JavaScript."},
+{level:"hard",category:"CSS",question:"ما وظيفة transform: translateX(20px)؟",code:"",answers:["تدوير العنصر","تحريك العنصر 20px أفقيًا","تكبير الخط","تغيير لون الخلفية"],correct:1,explanation:"translateX تحرك العنصر أفقيًا دون تغيير تدفق التخطيط."}
+
+];
+
+// عناصر الصفحة
+const startScreen = document.getElementById("startScreen");
+const gameScreen = document.getElementById("gameScreen");
+const resultScreen = document.getElementById("resultScreen");
+const scoreElement = document.getElementById("score");
+const timerElement = document.getElementById("timer");
+const numberElement = document.getElementById("number");
+const categoryElement = document.getElementById("category");
+const questionElement = document.getElementById("question");
+const codeBox = document.getElementById("codeBox");
+const codeText = document.getElementById("codeText");
+const answersElement = document.getElementById("answers");
+const feedbackElement = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+const progressBar = document.getElementById("progressBar");
+
+let selectedLevel = "easy";
+let gameQuestions = [];
+let currentQuestion = 0;
+let score = 0;
+let timeLeft = 20;
+let timerInterval = null;
+let answered = false;
+
+// اختيار المستوى
+document.querySelectorAll(".level-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        document.querySelectorAll(".level-btn").forEach(btn => btn.classList.remove("selected"));
+        this.classList.add("selected");
+        selectedLevel = this.dataset.level;
+    });
+});
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+
+function startGame() {
+    const levelQuestions = questions.filter(q => q.level === selectedLevel);
+
+    // اختيار 15 سؤالًا عشوائيًا من أصل 30.
+    gameQuestions = [...levelQuestions].sort(() => Math.random() - 0.5).slice(0, 15);
+
+    if (gameQuestions.length < 15) {
+        alert("يوجد نقص في أسئلة هذا المستوى.");
+        return;
+    }
+
+    currentQuestion = 0;
+    score = 0;
+    scoreElement.textContent = score;
+    startScreen.classList.add("hidden");
+    resultScreen.classList.add("hidden");
+    gameScreen.classList.remove("hidden");
+    showQuestion();
+}
+
+function showQuestion() {
+    clearInterval(timerInterval);
+    answered = false;
+    timeLeft = 20;
+
+    const q = gameQuestions[currentQuestion];
+    numberElement.textContent = currentQuestion + 1;
+    timerElement.textContent = timeLeft;
+    categoryElement.textContent = q.category;
+    questionElement.textContent = q.question;
+
+    if (q.code) {
+        codeBox.classList.remove("hidden");
+        codeText.textContent = q.code;
+    } else {
+        codeBox.classList.add("hidden");
+        codeText.textContent = "";
+    }
+
+    feedbackElement.textContent = "";
+    nextBtn.classList.add("hidden");
+    progressBar.style.width = (currentQuestion / gameQuestions.length * 100) + "%";
+    answersElement.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-btn";
+        button.textContent = answer;
+        button.addEventListener("click", () => checkAnswer(index));
+        answersElement.appendChild(button);
+    });
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timerElement.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            checkAnswer(-1);
+        }
+    }, 1000);
+}
+
+function checkAnswer(selected) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timerInterval);
+
+    const q = gameQuestions[currentQuestion];
+    const buttons = answersElement.querySelectorAll("button");
+
+    buttons.forEach((button, index) => {
+        button.disabled = true;
+
+        if (index === q.correct) {
+            button.classList.add("correct");
+        }
+
+        if (index === selected && selected !== q.correct) {
+            button.classList.add("wrong");
+        }
+    });
+
+    if (selected === q.correct) {
+        const earned = 20 + timeLeft;
+        score += earned;
+        scoreElement.textContent = score;
+        feedbackElement.style.color = "#159653";
+        feedbackElement.textContent = "✅ إجابة صحيحة! حصلت على " + earned + " نقطة. " + q.explanation;
+    } else {
+        feedbackElement.style.color = "#d13b3b";
+        feedbackElement.textContent =
+            (selected === -1 ? "⏰ انتهى الوقت! " : "❌ إجابة غير صحيحة. ") +
+            "الإجابة الصحيحة: " + q.answers[q.correct] + ". " + q.explanation;
+    }
+
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = currentQuestion === gameQuestions.length - 1
+        ? "عرض النتيجة 🏆"
+        : "السؤال التالي ←";
+}
+
+nextBtn.addEventListener("click", () => {
+    currentQuestion++;
+
+    if (currentQuestion < gameQuestions.length) {
+        showQuestion();
+    } else {
+        endGame();
+    }
+});
+
+function endGame() {
+    clearInterval(timerInterval);
+    gameScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
+
+    const maxScore = gameQuestions.length * 40;
+    const percentage = Math.round((score / maxScore) * 100);
+
+    document.getElementById("finalScore").textContent = percentage;
+
+    let message = "";
+
+    if (percentage >= 90) {
+        message = "🏆 عبقري برمجة! مستواك ممتاز جدًا.";
+    } else if (percentage >= 70) {
+        message = "🔥 رائع! لديك مهارات برمجية قوية.";
+    } else if (percentage >= 50) {
+        message = "👏 جيد! استمر في التعلم والتدريب.";
+    } else {
+        message = "💪 لا تستسلم! راجع دروسك وحاول مرة أخرى.";
+    }
+
+    document.getElementById("resultMessage").textContent =
+        message + " مجموع نقاطك: " + score + " من " + maxScore + ".";
+
+    progressBar.style.width = "100%";
+}
+
+document.getElementById("restartBtn").addEventListener("click", () => {
+    clearInterval(timerInterval);
+    resultScreen.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+});
+
+</script>
+</body>
+</html>

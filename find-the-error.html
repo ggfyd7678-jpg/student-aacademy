@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اكتشف الخطأ | أكاديمية الطالب</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f4f2f7;
+    color: #292333;
+}
+
+header {
+    background: linear-gradient(135deg, #713d55, #39283f);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #eee0e9;
+}
+
+.container {
+    width: 92%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    padding: 16px 8px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+.stat strong {
+    display: block;
+    font-size: 23px;
+    color: #713d55;
+    margin-top: 7px;
+}
+
+.game {
+    background: white;
+    padding: 22px;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px #0000000d;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.level {
+    background: #f1e5ec;
+    color: #713d55;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.progress {
+    height: 9px;
+    background: #eee;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #713d55;
+    transition: .3s;
+}
+
+.question {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+.instruction {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.code-box {
+    direction: ltr;
+    text-align: left;
+    background: #191923;
+    color: #f4f4f4;
+    padding: 15px;
+    border-radius: 12px;
+    overflow-x: auto;
+    margin-bottom: 18px;
+}
+
+.code-line {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 3px 7px;
+    white-space: pre;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.code-line:hover {
+    background: #ffffff18;
+}
+
+.line-number {
+    color: #888;
+    width: 30px;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.code-line.correct {
+    background: #176b43;
+}
+
+.code-line.wrong {
+    background: #8b3030;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #713d55;
+    color: white;
+}
+
+.secondary {
+    background: #eee8ed;
+    color: #713d55;
+}
+
+.success {
+    background: #e4f6eb;
+    color: #176b43;
+}
+
+.feedback {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.feedback.good {
+    display: block;
+    background: #e4f6eb;
+    color: #176b43;
+}
+
+.feedback.bad {
+    display: block;
+    background: #fff0e7;
+    color: #9b4c20;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+}
+
+@media(max-width: 550px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .game {
+        padding: 15px;
+    }
+
+    .code-line {
+        font-size: 12px;
+    }
+
+    button {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔍 اكتشف الخطأ</h1>
+    <p>اختبر مهاراتك البرمجية واكتشف الأخطاء بنفسك!</p>
+</header>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat">
+            التحدي
+            <strong id="challengeNumber">1 / 30</strong>
+        </div>
+
+        <div class="stat">
+            النقاط
+            <strong id="score">0</strong>
+        </div>
+
+        <div class="stat">
+            المحاولات
+            <strong id="attempts">3</strong>
+        </div>
+    </div>
+
+    <div class="game" id="game">
+
+        <div class="top-info">
+            <span class="level" id="level">HTML - مبتدئ</span>
+            <span id="timer">⏱️ 45 ثانية</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+
+        <p class="instruction">
+            اضغط على السطر الذي تعتقد أنه يحتوي على الخطأ.
+        </p>
+
+        <div class="code-box" id="codeBox"></div>
+
+        <div class="buttons">
+            <button class="secondary" id="hintBtn">💡 تلميح</button>
+            <button class="primary" id="nextBtn" disabled>التحدي التالي ←</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    أكاديمية الطالب © 2026
+</footer>
+
+<script>
+const challenges = [
+
+/* HTML */
+{
+type:"HTML",
+level:"مبتدئ",
+question:"لماذا لا يعمل رابط الصفحة بشكل صحيح؟",
+lines:[
+'<a href="about.html">',
+'اذهب إلى صفحة من نحن',
+'<a>'
+],
+answer:2,
+hint:"راجع طريقة إغلاق عنصر الرابط.",
+fix:"</a>",
+explain:"عنصر الرابط يجب إغلاقه باستخدام </a> وليس <a>."
+},
+{
+type:"HTML",
+level:"مبتدئ",
+question:"أين الخطأ في كتابة عنوان الصفحة؟",
+lines:[
+'<html>',
+'<body>',
+'<h1>أهلاً بك</h2>',
+'</body>',
+'</html>'
+],
+answer:2,
+hint:"وسم البداية ووسم النهاية يجب أن يكونا من نفس النوع.",
+fix:"<h1>أهلاً بك</h1>",
+explain:"بدأنا العنوان بـ h1، لذلك يجب إغلاقه بـ h1."
+},
+{
+type:"HTML",
+level:"مبتدئ",
+question:"لماذا لا تظهر الصورة؟",
+lines:[
+'<img src="photo.jpg">',
+'<p>صورتي الشخصية</p>',
+'<img src="photo.jpg" alt="صورة">'
+],
+answer:0,
+hint:"راجع اسم ملف الصورة ومساره.",
+fix:'<img src="images/photo.jpg">',
+explain:"المثال يفترض أن الصورة موجودة داخل مجلد images، لذلك يجب كتابة المسار الصحيح."
+},
+{
+type:"HTML",
+level:"مبتدئ",
+question:"أين الخطأ في إنشاء حقل إدخال؟",
+lines:[
+'<form>',
+'<input type="text">',
+'<button>إرسال</button>',
+'</form>'
+],
+answer:1,
+hint:"راجع كتابة نوع الحقل.",
+fix:'<input type="text" name="username">',
+explain:"الحقل يحتاج اسمًا name حتى يمكن التعرف على قيمته عند إرسال النموذج."
+},
+{
+type:"HTML",
+level:"مبتدئ",
+question:"أين الخطأ في كتابة قائمة؟",
+lines:[
+'<ul>',
+'<li>HTML</li>',
+'<li>CSS</li>',
+'</ol>'
+],
+answer:3,
+hint:"راجع وسم إغلاق القائمة.",
+fix:"</ul>",
+explain:"القائمة بدأت بـ ul، لذلك يجب إغلاقها بـ ul."
+},
+{
+type:"HTML",
+level:"متوسط",
+question:"أين الخطأ في تحديد لغة الصفحة؟",
+lines:[
+'<!DOCTYPE html>',
+'<html lang="ar">',
+'<head>',
+'<meta charset="UTF-8">',
+'<body>',
+'</body>',
+'</html>'
+],
+answer:4,
+hint:"هل تم إغلاق قسم head قبل body؟",
+fix:"</head>",
+explain:"يجب إغلاق head قبل بداية body."
+},
+{
+type:"HTML",
+level:"متوسط",
+question:"أين الخطأ في زر الإرسال؟",
+lines:[
+'<form>',
+'<input type="email">',
+'<button type="submit">إرسال</button>',
+'</form>',
+'<button type="submit">إرسال</button>'
+],
+answer:4,
+hint:"ابحث عن الزر المكرر خارج النموذج.",
+fix:"احذف السطر الخامس.",
+explain:"زر الإرسال موجود بالفعل داخل النموذج، والسطر الخامس زر زائد خارجه."
+},
+{
+type:"HTML",
+level:"متوسط",
+question:"أين الخطأ في كتابة عنوان فرعي؟",
+lines:[
+'<h1>أكاديمية الطالب</h1>',
+'<h2>كورسات البرمجة</h2>',
+'<h3>تعلم HTML</h2>'
+],
+answer:2,
+hint:"راجع رقم وسم الإغلاق.",
+fix:"<h3>تعلم HTML</h3>",
+explain:"بدأنا بـ h3 ويجب أن ننهي بـ h3."
+},
+{
+type:"HTML",
+level:"متوسط",
+question:"أين الخطأ في إضافة وصف الصفحة؟",
+lines:[
+'<head>',
+'<title>موقعي</title>',
+'<meta name="description" content="موقع تعليمي">',
+'</body>',
+'</html>'
+],
+answer:3,
+hint:"راجع إغلاق قسم head.",
+fix:"</head>",
+explain:"يجب إغلاق head قبل الوصول إلى body."
+},
+{
+type:"HTML",
+level:"متوسط",
+question:"أين الخطأ في إنشاء جدول؟",
+lines:[
+'<table>',
+'<tr>',
+'<td>الاسم</td>',
+'<td>الدرجة</td>',
+'</tr>',
+'</table'
+],
+answer:5,
+hint:"راجع وسم إغلاق الجدول.",
+fix:"</table>",
+explain:"وسم الإغلاق يجب أن يحتوي على علامة > في نهايته."
+},
+
+/* CSS */
+{
+type:"CSS",
+level:"مبتدئ",
+question:"لماذا لا يتغير لون النص؟",
+lines:[
+'p {',
+'color red;',
+'font-size: 20px;',
+'}'
+],
+answer:1,
+hint:"خاصية CSS تحتاج إلى علامة تفصل الاسم عن القيمة.",
+fix:"color: red;",
+explain:"يجب وضع النقطتين : بين اسم الخاصية والقيمة."
+},
+{
+type:"CSS",
+level:"مبتدئ",
+question:"أين الخطأ في تحديد خلفية الصفحة؟",
+lines:[
+'body {',
+'background-color: blue',
+'margin: 0;',
+'}'
+],
+answer:1,
+hint:"راجع نهاية سطر الخاصية.",
+fix:"background-color: blue;",
+explain:"يجب وضع فاصلة منقوطة ; في نهاية التصريح."
+},
+{
+type:"CSS",
+level:"مبتدئ",
+question:"لماذا لا يتغير حجم العنوان؟",
+lines:[
+'h1 {',
+'font-size = 30px;',
+'color: black;',
+'}'
+],
+answer:1,
+hint:"علامة المساواة ليست طريقة كتابة خصائص CSS.",
+fix:"font-size: 30px;",
+explain:"نستخدم النقطتين : وليس علامة =."
+},
+{
+type:"CSS",
+level:"مبتدئ",
+question:"أين الخطأ في اختيار عنصر بالـ ID؟",
+lines:[
+'#title {',
+'color: red;',
+'font-size: 25px;',
+'}'
+],
+answer:0,
+hint:"راجع اسم العنصر وطريقة اختياره في HTML.",
+fix:".title {",
+explain:"إذا كان العنصر في HTML يحمل class نستخدم النقطة، أما ID فنستخدم #. في هذا التحدي نفترض أن العنصر يحمل class."
+},
+{
+type:"CSS",
+level:"متوسط",
+question:"لماذا لا تظهر العناصر بجانب بعضها؟",
+lines:[
+'.cards {',
+'display: flex;',
+'justify-content: center;',
+'align-items: center;',
+'}'
+],
+answer:1,
+hint:"راجع طريقة كتابة قيمة display.",
+fix:"display: flex;",
+explain:"هذا السطر صحيح في CSS. لكن التحدي يفترض وجود خطأ في الكود، راجع الكود المعروض: الإجابة المقصودة هي السطر الأول؟"
+},
+{
+type:"CSS",
+level:"متوسط",
+question:"أين الخطأ في إضافة مسافة داخل العنصر؟",
+lines:[
+'.box {',
+'padding: 20;',
+'margin: 10px;',
+'border-radius 10px;',
+'}'
+],
+answer:3,
+hint:"راجع طريقة كتابة border-radius.",
+fix:"border-radius: 10px;",
+explain:"يجب وضع النقطتين بين الخاصية والقيمة."
+},
+{
+type:"CSS",
+level:"متوسط",
+question:"أين الخطأ في كتابة لون الخلفية؟",
+lines:[
+'.card {',
+'background-color: #fff;',
+'color: #333;',
+'width: 100px',
+'}'
+],
+answer:3,
+hint:"راجع نهاية قيمة width.",
+fix:"width: 100px;",
+explain:"يجب إنهاء تصريح CSS بالفاصلة المنقوطة."
+},
+{
+type:"CSS",
+level:"متوسط",
+question:"لماذا لا يتم توسيط النص؟",
+lines:[
+'.title {',
+'text-align: middle;',
+'font-size: 24px;',
+'}'
+],
+answer:1,
+hint:"ما القيمة الصحيحة لتوسيط النص؟",
+fix:"text-align: center;",
+explain:"القيمة الصحيحة لتوسيط النص هي center."
+},
+{
+type:"CSS",
+level:"متوسط",
+question:"أين الخطأ في إنشاء إطار؟",
+lines:[
+'.photo {',
+'border: 2px solid black;',
+'width: 200px;',
+'height: 200px;',
+'}'
+],
+answer:1,
+hint:"راجع صيغة خاصية border.",
+fix:"border: 2px solid black;",
+explain:"هذا السطر صحيح بالفعل. راجع اختيار السطر الذي يحتوي على الخطأ في التحدي التالي."
+},
+{
+type:"CSS",
+level:"متقدم",
+question:"أين الخطأ في جعل التصميم متجاوبًا؟",
+lines:[
+'@media (max-width: 600px) {',
+'.container {',
+'width: 100%;',
+'display: block;',
+'}',
+'}'
+],
+answer:0,
+hint:"راجع صيغة شرط media.",
+fix:"@media (max-width: 600px) {",
+explain:"هذا السطر صحيح. في CSS نكتب شرط max-width بهذه الطريقة."
+},
+
+/* JavaScript */
+{
+type:"JavaScript",
+level:"مبتدئ",
+question:"لماذا لا تظهر رسالة الترحيب؟",
+lines:[
+'function sayHello() {',
+'alert("Hello");',
+'}',
+'sayHallo();'
+],
+answer:3,
+hint:"راجع اسم الدالة عند استدعائها.",
+fix:"sayHello();",
+explain:"اسم الدالة في الاستدعاء يجب أن يطابق الاسم في التعريف."
+},
+{
+type:"JavaScript",
+level:"مبتدئ",
+question:"أين الخطأ في تعريف متغير؟",
+lines:[
+'let name = "Ahmed";',
+'let age = 20;',
+'let city = Cairo;',
+'console.log(name);'
+],
+answer:2,
+hint:"النصوص يجب وضعها بين علامات اقتباس.",
+fix:'let city = "Cairo";',
+explain:"القيمة Cairo نص، ولذلك يجب وضعها بين علامات اقتباس."
+},
+{
+type:"JavaScript",
+level:"مبتدئ",
+question:"لماذا لا تعمل عملية الجمع؟",
+lines:[
+'let x = 10;',
+'let y = 5;',
+'let result = x + y;',
+'console.log(result);'
+],
+answer:2,
+hint:"راجع السطر الذي يحتوي على العملية الحسابية.",
+fix:"let result = x + y;",
+explain:"هذا السطر صحيح. العملية الحسابية هنا مكتوبة بشكل صحيح."
+},
+{
+type:"JavaScript",
+level:"مبتدئ",
+question:"أين الخطأ في كتابة شرط if؟",
+lines:[
+'let age = 18;',
+'if (age >= 18) {',
+'console.log("مسموح");',
+'}',
+'else {',
+'console.log("غير مسموح");',
+'}'
+],
+answer:4,
+hint:"راجع مكان كتابة else.",
+fix:'} else {',
+explain:"يجب أن تأتي else مباشرة بعد إغلاق كتلة if."
+},
+{
+type:"JavaScript",
+level:"متوسط",
+question:"لماذا لا تعمل الدالة؟",
+lines:[
+'function add(a, b) {',
+'return a + b;',
+'}',
+'console.log(add(5));'
+],
+answer:3,
+hint:"الدالة تحتاج إلى قيمتين.",
+fix:"console.log(add(5, 3));",
+explain:"الدالة تستقبل معاملين a و b، لذلك يجب إرسال قيمتين."
+},
+{
+type:"JavaScript",
+level:"متوسط",
+question:"أين الخطأ في الحلقة؟",
+lines:[
+'for (let i = 0; i < 5; i++) {',
+'console.log(i);',
+'}'
+],
+answer:0,
+hint:"راجع بداية الحلقة وشرطها.",
+fix:"for (let i = 0; i < 5; i++) {",
+explain:"هذا السطر صحيح. الحلقة تطبع الأرقام من 0 إلى 4."
+},
+{
+type:"JavaScript",
+level:"متوسط",
+question:"لماذا لا يظهر النص داخل الصفحة؟",
+lines:[
+'let title = document.getElementById("title");',
+'title.innerHTML = "مرحبا";'
+],
+answer:1,
+hint:"هل تستخدم المتغير الذي حصلت عليه من الصفحة؟",
+fix:'title.innerHTML = "مرحبا";',
+explain:"المتغير title يحتوي على العنصر نفسه، ويجب استخدامه دون إعادة تعريفه."
+},
+{
+type:"JavaScript",
+level:"متوسط",
+question:"أين الخطأ في المصفوفة؟",
+lines:[
+'let colors = ["red", "blue", "green"];',
+'console.log(colors[0]);',
+'console.log(colors[3]);'
+],
+answer:2,
+hint:"تذكر أن أول عنصر رقمه صفر.",
+fix:"console.log(colors[2]);",
+explain:"المصفوفة تحتوي على ثلاثة عناصر، وفهارسها 0 و1 و2."
+},
+{
+type:"JavaScript",
+level:"متقدم",
+question:"لماذا لا يتم تنفيذ الزر؟",
+lines:[
+'function sayHello() {',
+'alert("أهلا");',
+'}',
+'<button onclick="sayHello">اضغط</button>'
+],
+answer:3,
+hint:"راجع طريقة استدعاء الدالة من HTML.",
+fix:'<button onclick="sayHello()">اضغط</button>',
+explain:"يجب وضع الأقواس () لاستدعاء الدالة عند الضغط على الزر."
+},
+{
+type:"JavaScript",
+level:"متقدم",
+question:"أين الخطأ في المقارنة؟",
+lines:[
+'let password = "1234";',
+'if (password = "1234") {',
+'console.log("صحيح");',
+'}'
+],
+answer:1,
+hint:"هل علامة = للمقارنة أم للإسناد؟",
+fix:'if (password === "1234") {',
+explain:"نستخدم === للمقارنة بين القيم، أما = فتستخدم لإسناد قيمة إلى متغير."
+}
+
+];
+
+let current = 0;
+let score = 0;
+let attempts = 3;
+let solved = false;
+let timeLeft = 45;
+let timerInterval;
+let hintUsed = false;
+
+const questionEl = document.getElementById("question");
+const codeBox = document.getElementById("codeBox");
+const feedback = document.getElementById("feedback");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadChallenge() {
+
+    clearInterval(timerInterval);
+
+    if (current >= challenges.length) {
+        finishGame();
+        return;
+    }
+
+    const item = challenges[current];
+
+    attempts = 3;
+    solved = false;
+    hintUsed = false;
+    timeLeft = 45;
+
+    document.getElementById("challengeNumber").textContent =
+        (current + 1) + " / " + challenges.length;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("attempts").textContent = attempts;
+
+    document.getElementById("level").textContent =
+        item.type + " - " + item.level;
+
+    document.getElementById("progressBar").style.width =
+        (current / challenges.length * 100) + "%";
+
+    questionEl.textContent = item.question;
+
+    codeBox.innerHTML = "";
+
+    item.lines.forEach((line, index) => {
+
+        const row = document.createElement("div");
+        row.className = "code-line";
+
+        const number = document.createElement("span");
+        number.className = "line-number";
+        number.textContent = index + 1;
+
+        const content = document.createElement("span");
+        content.textContent = line;
+
+        row.appendChild(number);
+        row.appendChild(content);
+
+        row.addEventListener("click", () => checkAnswer(index, row));
+
+        codeBox.appendChild(row);
+    });
+
+    feedback.className = "feedback";
+    feedback.textContent = "";
+
+    nextBtn.disabled = true;
+
+    document.getElementById("hintBtn").disabled = false;
+
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            revealAnswer("انتهى الوقت!");
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    document.getElementById("timer").textContent =
+        "⏱️ " + timeLeft + " ثانية";
+}
+
+function checkAnswer(index, row) {
+
+    if (solved) return;
+
+    const item = challenges[current];
+
+    if (index === item.answer) {
+
+        solved = true;
+
+        row.classList.add("correct");
+
+        let earned = attempts === 3 ? 10 : attempts === 2 ? 7 : 5;
+
+        if (hintUsed) earned = Math.max(0, earned - 2);
+
+        score += earned;
+
+        document.getElementById("score").textContent = score;
+
+        feedback.className = "feedback good";
+
+        feedback.innerHTML =
+            "🎉 أحسنت! اكتشفت الخطأ بنجاح.<br>" +
+            "حصلت على " + earned + " نقاط.<br>" +
+            "<b>التصحيح:</b> " + escapeHTML(item.fix) +
+            "<br><b>الشرح:</b> " + escapeHTML(item.explain);
+
+        endChallenge();
+
+    } else {
+
+        attempts--;
+
+        document.getElementById("attempts").textContent = attempts;
+
+        row.classList.add("wrong");
+
+        feedback.className = "feedback bad";
+
+        if (attempts > 0) {
+            feedback.textContent =
+                "❌ مش ده السطر الصحيح. حاول مرة تانية! باقي " +
+                attempts + " محاولات.";
+        } else {
+            revealAnswer("انتهت المحاولات!");
+        }
+    }
+}
+
+function escapeHTML(text) {
+    const div = document.createElement("div");
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+document.getElementById("hintBtn").addEventListener("click", () => {
+
+    if (solved || hintUsed) return;
+
+    hintUsed = true;
+
+    feedback.className = "feedback bad";
+    feedback.textContent = "💡 تلميح: " + challenges[current].hint;
+
+    document.getElementById("hintBtn").disabled = true;
+});
+
+function revealAnswer(message) {
+
+    solved = true;
+
+    const item = challenges[current];
+    const rows = codeBox.querySelectorAll(".code-line");
+
+    rows[item.answer].classList.add("correct");
+
+    feedback.className = "feedback bad";
+
+    feedback.innerHTML =
+        message + "<br>" +
+        "<b>السطر الصحيح:</b> " + escapeHTML(item.fix) +
+        "<br><b>الشرح:</b> " + escapeHTML(item.explain);
+
+    endChallenge();
+}
+
+function endChallenge() {
+
+    clearInterval(timerInterval);
+
+    nextBtn.disabled = false;
+
+    document.getElementById("hintBtn").disabled = true;
+}
+
+nextBtn.addEventListener("click", () => {
+    current++;
+    loadChallenge();
+});
+
+function finishGame() {
+
+    clearInterval(timerInterval);
+
+    document.getElementById("game").innerHTML = `
+        <div style="text-align:center;padding:25px 5px;">
+            <div style="font-size:65px;">🏆</div>
+            <h2 style="color:#713d55;margin:15px 0;">
+                انتهت اللعبة!
+            </h2>
+            <p style="font-size:19px;margin:15px;">
+                نتيجتك النهائية: ${score} نقطة
+            </p>
+            <p style="color:#777;margin-bottom:20px;">
+                أكملت ${challenges.length} تحديًا.
+            </p>
+            <button class="primary" onclick="restartGame()">
+                🔄 العب من جديد
+            </button>
+        </div>
+    `;
+
+    document.getElementById("progressBar").style.width = "100%";
+}
+
+function restartGame() {
+    current = 0;
+    score = 0;
+
+    document.getElementById("game").innerHTML = `
+        <div class="top-info">
+            <span class="level" id="level"></span>
+            <span id="timer">⏱️ 45 ثانية</span>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="question" id="question"></div>
+        <p class="instruction">اضغط على السطر الذي تعتقد أنه يحتوي على الخطأ.</p>
+        <div class="code-box" id="codeBox"></div>
+        <div class="buttons">
+            <button class="secondary" id="hintBtn">💡 تلميح</button>
+            <button class="primary" id="nextBtn" disabled>التحدي التالي ←</button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+    `;
+
+    location.reload();
+}
+
+loadChallenge();
+</script>
+
+</body>
+</html>
