@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر البرمجة | أكاديمية الطالب</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #111827;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+header {
+    text-align: center;
+    padding: 22px;
+    background: #172438;
+    border-bottom: 1px solid #34445a;
+}
+
+header h1 {
+    color: #55d6be;
+    margin: 0 0 10px;
+}
+
+header p {
+    color: #bdc8d8;
+    margin: 0;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 20px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+button, select {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.run {
+    background: #19b98b;
+    color: white;
+    font-weight: bold;
+}
+
+.save {
+    background: #2869c7;
+    color: white;
+}
+
+.clear {
+    background: #d94857;
+    color: white;
+}
+
+select {
+    background: #26364c;
+    color: white;
+}
+
+.status {
+    color: #9caec4;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.editors {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.editor-box {
+    border: 1px solid #34445a;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #1e1e1e;
+    min-width: 0;
+}
+
+.editor-title {
+    padding: 12px;
+    background: #26364c;
+    font-weight: bold;
+}
+
+.html-title { color: #ffae65; }
+.css-title { color: #65a9ff; }
+.js-title { color: #ffe16a; }
+
+.editor {
+    height: 380px;
+    width: 100%;
+    direction: ltr;
+    text-align: left;
+}
+
+.preview-box {
+    margin-top: 22px;
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.preview-title {
+    padding: 13px;
+    background: #26364c;
+    color: white;
+    font-weight: bold;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: none;
+    background: white;
+}
+
+.note {
+    text-align: center;
+    color: #9caec4;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+@media(max-width: 900px) {
+    .editors {
+        grid-template-columns: 1fr;
+    }
+
+    .editor {
+        height: 300px;
+    }
+}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>💻 مختبر البرمجة</h1>
+    <p>اكتب أكوادك مثل Visual Studio Code وشاهد النتيجة مباشرة</p>
+</header>
+
+<div class="container">
+
+    <div class="toolbar">
+
+        <button class="run" onclick="runCode()">
+            ▶ تشغيل الكود
+        </button>
+
+        <button class="save" onclick="saveCode()">
+            💾 حفظ المشروع
+        </button>
+        <button class="download" onclick="downloadProject()">
+            📥 تحميل المشروع
+        </button>
+        <button class="clear" onclick="clearCode()">
+            🗑 مسح الأكواد
+        </button>
+
+        <select id="examples" onchange="loadExample()">
+            <option value="">اختر مشروعًا جاهزًا</option>
+            <option value="welcome">صفحة ترحيب</option>
+            <option value="profile">صفحة شخصية</option>
+            <option value="calculator">آلة حاسبة</option>
+        </select>
+
+    </div>
+
+    <div class="status" id="status">
+        جاري تجهيز محرر الأكواد...
+    </div>
+
+    <div class="editors">
+
+        <div class="editor-box">
+            <div class="editor-title html-title">HTML</div>
+            <div id="htmlEditor" class="editor"></div>
+        </div>
+
+        <div class="editor-box">
+            <div class="editor-title css-title">CSS</div>
+            <div id="cssEditor" class="editor"></div>
+        </div>
+
+        <div class="editor-box">
+            <div class="editor-title js-title">JavaScript</div>
+            <div id="jsEditor" class="editor"></div>
+        </div>
+
+    </div>
+
+    <div class="preview-box">
+        <div class="preview-title">
+            🖥️ معاينة نتيجة الكود
+        </div>
+
+        <iframe
+            id="preview"
+            title="معاينة المشروع"
+            sandbox="allow-scripts">
+        </iframe>
+    </div>
+
+    <p class="note">
+        يتم حفظ المشروع على جهازك باستخدام التخزين المحلي للمتصفح.
+    </p>
+
+</div>
+
+<script>
+
+let htmlEditor;
+let cssEditor;
+let jsEditor;
+
+const defaultHTML = `<h1>مرحبًا بك في أكاديمية الطالب 🎓</h1>
+<p>هذه أول تجربة لك في مختبر البرمجة.</p>
+<button onclick="sayHello()">اضغط هنا</button>`;
+
+const defaultCSS = `body {
+    font-family: Arial;
+    text-align: center;
+    padding: 40px;
+    background: #eef5ff;
+}
+
+h1 {
+    color: #1769aa;
+}
+
+button {
+    background: #19b98b;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}`;
+
+const defaultJS = `function sayHello() {
+    alert("أهلًا بك في عالم البرمجة!");
+}`;
+
+const saved = localStorage.getItem("codingLabProject");
+
+let initialData = {
+    html: defaultHTML,
+    css: defaultCSS,
+    js: defaultJS
+};
+
+if (saved) {
+    try {
+        const data = JSON.parse(saved);
+        initialData.html = data.html ?? defaultHTML;
+        initialData.css = data.css ?? defaultCSS;
+        initialData.js = data.js ?? defaultJS;
+    } catch (error) {
+        console.error("تعذر تحميل المشروع المحفوظ", error);
+    }
+}
+
+if (typeof require !== "undefined") {
+
+    require.config({
+        paths: {
+            vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs"
+        }
+    });
+
+    require(["vs/editor/editor.main"], function () {
+
+        monaco.editor.defineTheme("studentAcademyDark", {
+            base: "vs-dark",
+            inherit: true,
+            rules: [],
+            colors: {
+                "editor.background": "#111827",
+                "editorLineNumber.foreground": "#718096",
+                "editorCursor.foreground": "#55d6be",
+                "editor.selectionBackground": "#264f78"
+            }
+        });
+
+        const commonOptions = {
+            theme: "studentAcademyDark",
+            automaticLayout: true,
+            minimap: { enabled: false },
+            fontSize: 14,
+            lineNumbers: "on",
+            roundedSelection: true,
+            scrollBeyondLastLine: false,
+            wordWrap: "on",
+            tabSize: 4,
+            autoClosingBrackets: "always",
+            autoClosingQuotes: "always",
+            formatOnPaste: true,
+            formatOnType: true,
+            suggestOnTriggerCharacters: true,
+            quickSuggestions: true,
+            folding: true,
+            bracketPairColorization: {
+                enabled: true
+            }
+        };
+
+        htmlEditor = monaco.editor.create(
+            document.getElementById("htmlEditor"),
+            {
+                ...commonOptions,
+                value: initialData.html,
+                language: "html"
+            }
+        );
+
+        cssEditor = monaco.editor.create(
+            document.getElementById("cssEditor"),
+            {
+                ...commonOptions,
+                value: initialData.css,
+                language: "css"
+            }
+        );
+
+        jsEditor = monaco.editor.create(
+            document.getElementById("jsEditor"),
+            {
+                ...commonOptions,
+                value: initialData.js,
+                language: "javascript"
+            }
+        );
+
+        [htmlEditor, cssEditor, jsEditor].forEach(editor => {
+            editor.addCommand(
+                monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
+                saveCode
+            );
+        });
+
+        document.getElementById("status").textContent =
+            "المحرر جاهز للكتابة والتجربة ✅";
+
+        runCode();
+
+    });
+
+} else {
+
+    document.getElementById("status").textContent =
+        "تعذر تحميل مكتبة المحرر. تأكد من اتصال الإنترنت.";
+
+}
+
+function runCode() {
+
+    if (!htmlEditor || !cssEditor || !jsEditor) {
+        return;
+    }
+
+    const html = htmlEditor.getValue();
+    const css = cssEditor.getValue();
+    const js = jsEditor.getValue();
+
+    const safeJS = js.replace(/<\/script/gi, "<\\/script");
+    const safeCSS = css.replace(/<\/style/gi, "<\\/style");
+
+    const result = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>${safeCSS}</style>
+</head>
+<body>
+${html}
+<script>
+${safeJS}
+<\/script>
+</body>
+</html>`;
+
+    document.getElementById("preview").srcdoc = result;
+}
+
+function saveCode() {
+
+    if (!htmlEditor || !cssEditor || !jsEditor) return;
+
+    const data = {
+        html: htmlEditor.getValue(),
+        css: cssEditor.getValue(),
+        js: jsEditor.getValue()
+    };
+
+    localStorage.setItem(
+        "codingLabProject",
+        JSON.stringify(data)
+    );
+
+    document.getElementById("status").textContent =
+        "تم حفظ المشروع على جهازك 💾";
+
+}
+
+function clearCode() {
+
+    if (!htmlEditor || !cssEditor || !jsEditor) return;
+
+    if (!confirm("هل تريد مسح جميع الأكواد؟")) return;
+
+    htmlEditor.setValue("");
+    cssEditor.setValue("");
+    jsEditor.setValue("");
+
+    runCode();
+    saveCode();
+
+}
+
+function loadExample() {
+
+    if (!htmlEditor || !cssEditor || !jsEditor) return;
+
+    const example = document.getElementById("examples").value;
+
+    if (example === "welcome") {
+
+        htmlEditor.setValue(`<h1>أهلاً بك في أكاديمية الطالب</h1>
+<p>تعلم البرمجة وابدأ رحلتك.</p>
+<button onclick="showMessage()">ابدأ الآن</button>`);
+
+        cssEditor.setValue(`body {
+    text-align: center;
+    padding: 40px;
+    font-family: Arial;
+    background: #eef5ff;
+}
+h1 { color: #1769aa; }
+button {
+    background: #19b98b;
+    color: white;
+    padding: 12px 25px;
+    border: 0;
+    border-radius: 8px;
+}`);
+
+        jsEditor.setValue(`function showMessage() {
+    alert("بالتوفيق في تعلم البرمجة!");
+}`);
+
+    }
+
+    if (example === "profile") {
+
+        htmlEditor.setValue(`<div class="profile">
+    <h1>اسمي أحمد</h1>
+    <p>أنا طالب أتعلم تطوير المواقع.</p>
+    <p>هدفي أن أصبح مبرمجًا محترفًا.</p>
+</div>`);
+
+        cssEditor.setValue(`body {
+    font-family: Arial;
+    text-align: center;
+    background: #eaf4ff;
+}
+.profile {
+    background: white;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 15px;
+    max-width: 400px;
+}`);
+
+        jsEditor.setValue(`console.log("مرحبًا في صفحتي الشخصية");`);
+
+    }
+
+    if (example === "calculator") {
+
+        htmlEditor.setValue(`<h2>آلة حاسبة بسيطة</h2>
+<input id="a" type="number" placeholder="الرقم الأول">
+<input id="b" type="number" placeholder="الرقم الثاني">
+<button onclick="calculate()">جمع</button>
+<h3 id="result"></h3>`);
+
+        cssEditor.setValue(`body {
+    text-align: center;
+    font-family: Arial;
+    padding: 30px;
+}
+input {
+    padding: 10px;
+    margin: 5px;
+}`);
+
+        jsEditor.setValue(`function calculate() {
+    const a = Number(document.getElementById("a").value);
+    const b = Number(document.getElementById("b").value);
+    document.getElementById("result").textContent =
+        "النتيجة: " + (a + b);
+}`);
+
+    }
+
+    if (example) {
+        runCode();
+        saveCode();
+    }
+
+}
+function downloadProject() {
+
+    if (!htmlEditor || !cssEditor || !jsEditor) {
+        alert("المحرر لم يجهز بعد!");
+        return;
+    }
+
+    const files = [
+        {
+            name: "index.html",
+            content: `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مشروعي البرمجي</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+${htmlEditor.getValue()}
+<script src="script.js"><\/script>
+</body>
+</html>`
+        },
+        {
+            name: "style.css",
+            content: cssEditor.getValue()
+        },
+        {
+            name: "script.js",
+            content: jsEditor.getValue()
+        }
+    ];
+
+    files.forEach((file, index) => {
+
+        const blob = new Blob(
+            [file.content],
+            { type: "text/plain;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = file.name;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    });
+
+    document.getElementById("status").textContent =
+        "تم تجهيز ملفات مشروعك للتحميل 📥";
+
+}
+</script>
+
+</body>
+</html>
