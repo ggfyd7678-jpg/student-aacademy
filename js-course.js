@@ -246,8 +246,9 @@ const questionsBank = [
     { q: "ما المقصود بـ DOM؟", a: ["تمثيل صفحة HTML على شكل شجرة من العناصر", "قاعدة بيانات فقط", "لغة تصميم", "نظام تشغيل"], c: 0 }
 ];
 
+
 // ======================================
-// نظام الاختبارات
+// نظام اختبارات JavaScript
 // ======================================
 
 const quizArea = document.getElementById("quizArea");
@@ -256,29 +257,117 @@ const result = document.getElementById("result");
 
 let currentQuestions = [];
 let quizFinished = false;
+let currentQuizName = "";
 
+// تقسيم بنك الأسئلة إلى أربعة مستويات
+// المستوى الأول: أول 20 سؤالاً
+// المستوى الثاني: من السؤال 21 إلى 40
+// المستوى الثالث: من السؤال 41 إلى 80
+// المستوى الرابع: من السؤال 81 إلى 100
+
+const quizLevels = [
+    {
+        name: "المستوى الأول: أساسيات JavaScript",
+        questions: questionsBank.slice(0, 20)
+    },
+    {
+        name: "المستوى الثاني: الشروط والحلقات والدوال",
+        questions: questionsBank.slice(20, 40)
+    },
+    {
+        name: "المستوى الثالث: المصفوفات والكائنات وDOM",
+        questions: questionsBank.slice(40, 80)
+    },
+    {
+        name: "المستوى الرابع: التخزين والبرمجة المتقدمة",
+        questions: questionsBank.slice(80, 100)
+    }
+];
+
+// خلط العناصر عشوائياً
 function shuffleArray(array) {
     const shuffled = [...array];
 
     for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+
+        [shuffled[i], shuffled[j]] =
+        [shuffled[j], shuffled[i]];
     }
 
     return shuffled;
 }
 
-function startNewQuiz() {
+// إنشاء أزرار اختبارات المستويات
+if (startQuiz && startQuiz.parentElement) {
+
+    quizLevels.forEach(function (level, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = `اختبار المستوى ${index + 1}`;
+        button.className = "level-quiz-btn";
+
+        button.addEventListener("click", function () {
+            startNewQuiz(level.questions, level.name, 10);
+        });
+
+        startQuiz.parentElement.insertBefore(button, startQuiz);
+    });
+
+    startQuiz.textContent = "🏆 ابدأ الامتحان النهائي";
+
+    startQuiz.addEventListener("click", function () {
+        startNewQuiz(
+            questionsBank,
+            "الامتحان النهائي",
+            20
+        );
+    });
+}
+
+// بدء اختبار جديد
+function startNewQuiz(questionSource, quizName, questionCount) {
+
     if (!quizArea || !result) return;
 
-    currentQuestions = shuffleArray(questionsBank).slice(0, 10);
+    currentQuizName = quizName;
     quizFinished = false;
 
-    result.textContent = "";
+    // اختيار الأسئلة عشوائياً
+    const selectedQuestions = shuffleArray(questionSource)
+        .slice(0, questionCount);
 
+    // خلط الاختيارات مع الاحتفاظ بالإجابة الصحيحة
+    currentQuestions = selectedQuestions.map(function (question) {
+
+        const answers = question.a.map(function (answer, index) {
+            return {
+                text: answer,
+                correct: index === question.c
+            };
+        });
+
+        const shuffledAnswers = shuffleArray(answers);
+
+        return {
+            q: question.q,
+            a: shuffledAnswers.map(item => item.text),
+            c: shuffledAnswers.findIndex(item => item.correct)
+        };
+    });
+
+    result.innerHTML = "";
     quizArea.innerHTML = "";
 
+    const heading = document.createElement("h3");
+    heading.textContent = `${quizName} - ${questionCount} سؤال`;
+
+    quizArea.appendChild(heading);
+
     currentQuestions.forEach(function (question, index) {
+
         const questionBox = document.createElement("div");
         questionBox.className = "question-box";
 
@@ -288,18 +377,22 @@ function startNewQuiz() {
         questionBox.appendChild(title);
 
         question.a.forEach(function (answer, answerIndex) {
+
             const label = document.createElement("label");
             label.className = "answer-option";
 
             const radio = document.createElement("input");
+
             radio.type = "radio";
             radio.name = `question-${index}`;
             radio.value = answerIndex;
-
-            const text = document.createTextNode(` ${answer}`);
+            radio.required = true;
 
             label.appendChild(radio);
-            label.appendChild(text);
+            label.appendChild(
+                document.createTextNode(` ${answer}`)
+            );
+
             questionBox.appendChild(label);
         });
 
@@ -307,6 +400,7 @@ function startNewQuiz() {
     });
 
     const submitButton = document.createElement("button");
+
     submitButton.type = "button";
     submitButton.textContent = "تصحيح الاختبار";
     submitButton.className = "main-btn";
@@ -315,20 +409,38 @@ function startNewQuiz() {
     submitButton.addEventListener("click", checkQuiz);
 
     quizArea.appendChild(submitButton);
+
+    // الانتقال إلى الاختبار
+    quizArea.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }
 
+// تصحيح الاختبار
 function checkQuiz() {
+
     if (quizFinished || !quizArea || !result) return;
 
     const answers = [];
 
+    // التأكد من الإجابة عن جميع الأسئلة
     for (let i = 0; i < currentQuestions.length; i++) {
-        const selected = document.querySelector(
+
+        const selected = quizArea.querySelector(
             `input[name="question-${i}"]:checked`
         );
 
         if (!selected) {
-            result.textContent = "من فضلك أجب عن جميع الأسئلة أولاً.";
+
+            result.textContent =
+                "⚠️ من فضلك أجب عن جميع الأسئلة أولاً.";
+
+            result.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
             return;
         }
 
@@ -338,6 +450,7 @@ function checkQuiz() {
     let score = 0;
 
     currentQuestions.forEach(function (question, index) {
+
         if (answers[index] === question.c) {
             score++;
         }
@@ -345,64 +458,159 @@ function checkQuiz() {
 
     quizFinished = true;
 
-    const percentage = score * 10;
-    // حفظ نتيجة اختبار JavaScript
-let savedResults = {};
+    const total = currentQuestions.length;
+    const percentage = Math.round((score / total) * 100);
 
-try {
-    savedResults = JSON.parse(
-        localStorage.getItem("academyQuizResults")
-    ) || {};
-} catch (error) {
-    savedResults = {};
-}
+    // حفظ النتيجة
+    try {
 
-savedResults.javascript = {
-    score: score,
-    total: 10,
-    percentage: percentage,
-    date: new Date().toLocaleDateString("ar-EG")
-};
+        let savedResults = JSON.parse(
+            localStorage.getItem("academyQuizResults")
+        ) || {};
 
-localStorage.setItem(
-    "academyQuizResults",
-    JSON.stringify(savedResults)
-);
+        savedResults.javascript = {
+            quizName: currentQuizName,
+            score: score,
+            total: total,
+            percentage: percentage,
+            date: new Date().toLocaleDateString("ar-EG")
+        };
 
-    result.innerHTML = `
-        <h2>نتيجة الاختبار</h2>
-        <p>درجتك: ${score} من 10</p>
-        <p>النسبة: ${percentage}%</p>
-        <h3>${percentage >= 70 ? "ممتاز! استمر في التعلم." : "حاول مرة أخرى وراجع الدروس."}</h3>
-        <div id="reviewAnswers"></div>
-        <button type="button" id="retryQuiz" class="main-btn">
-            إعادة الاختبار
-        </button>
-    `;
+        localStorage.setItem(
+            "academyQuizResults",
+            JSON.stringify(savedResults)
+        );
 
-    const review = document.getElementById("reviewAnswers");
+    } catch (error) {
 
-    currentQuestions.forEach(function (question, index) {
-        const item = document.createElement("p");
+        console.warn("تعذر حفظ نتيجة الاختبار:", error);
+    }
 
-        const correct = answers[index] === question.c;
+    // تعطيل الاختيارات بعد التصحيح
+    const allInputs = quizArea.querySelectorAll("input");
 
-        item.textContent =
-            `${index + 1}. ${correct ? "إجابة صحيحة" : "إجابة خاطئة"} - ` +
-            `الإجابة الصحيحة: ${question.a[question.c]}`;
-
-        review.appendChild(item);
+    allInputs.forEach(function (input) {
+        input.disabled = true;
     });
 
-    document.getElementById("retryQuiz").addEventListener("click", startNewQuiz);
-
+    // تعطيل زر التصحيح
     const submitButton = document.getElementById("submitQuiz");
 
     if (submitButton) {
         submitButton.disabled = true;
     }
-}
 
-if (startQuiz) {
-    startQuiz.addEventListener("click", startNewQuiz);
+    // عرض النتيجة
+    result.innerHTML = "";
+
+    const resultTitle = document.createElement("h2");
+    resultTitle.textContent = "🎯 نتيجة الاختبار";
+
+    const quizTitle = document.createElement("h3");
+    quizTitle.textContent = currentQuizName;
+
+    const scoreText = document.createElement("p");
+    scoreText.textContent = `درجتك: ${score} من ${total}`;
+
+    const percentageText = document.createElement("p");
+    percentageText.textContent = `النسبة: ${percentage}%`;
+
+    const message = document.createElement("h3");
+
+    if (percentage >= 90) {
+        message.textContent = "🏆 ممتاز جداً! أنت مبرمج متميز.";
+    } else if (percentage >= 70) {
+        message.textContent = "👏 أحسنت! مستواك جيد جداً.";
+    } else if (percentage >= 50) {
+        message.textContent = "👍 نتيجة جيدة، لكن تحتاج إلى مزيد من التدريب.";
+    } else {
+        message.textContent = "📚 راجع الدروس وحاول مرة أخرى.";
+    }
+
+    result.appendChild(resultTitle);
+    result.appendChild(quizTitle);
+    result.appendChild(scoreText);
+    result.appendChild(percentageText);
+    result.appendChild(message);
+
+    // مراجعة الإجابات
+    const reviewTitle = document.createElement("h3");
+    reviewTitle.textContent = "📖 مراجعة إجاباتك";
+
+    result.appendChild(reviewTitle);
+
+    currentQuestions.forEach(function (question, index) {
+
+        const item = document.createElement("div");
+        item.className = "question-box";
+
+        const questionText = document.createElement("p");
+        questionText.textContent =
+            `${index + 1}. ${question.q}`;
+
+        const userAnswer = document.createElement("p");
+
+        const isCorrect = answers[index] === question.c;
+
+        userAnswer.className = isCorrect ? "correct" : "wrong";
+
+        userAnswer.textContent =
+            `إجابتك: ${question.a[answers[index]]}`;
+
+        const correctAnswer = document.createElement("p");
+        correctAnswer.className = "correct";
+
+        correctAnswer.textContent =
+            `الإجابة الصحيحة: ${question.a[question.c]}`;
+
+        item.appendChild(questionText);
+        item.appendChild(userAnswer);
+
+        if (!isCorrect) {
+            item.appendChild(correctAnswer);
+        }
+
+        result.appendChild(item);
+    });
+
+    // زر إعادة الاختبار
+    const retryButton = document.createElement("button");
+
+    retryButton.type = "button";
+    retryButton.textContent = "🔄 إعادة الاختبار";
+
+    retryButton.addEventListener("click", function () {
+
+        const isFinal = currentQuizName === "الامتحان النهائي";
+
+        if (isFinal) {
+
+            startNewQuiz(
+                questionsBank,
+                "الامتحان النهائي",
+                20
+            );
+
+        } else {
+
+            const selectedLevel = quizLevels.find(function (level) {
+                return level.name === currentQuizName;
+            });
+
+            if (selectedLevel) {
+                startNewQuiz(
+                    selectedLevel.questions,
+                    selectedLevel.name,
+                    10
+                );
+            }
+        }
+    });
+
+    result.appendChild(retryButton);
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 }

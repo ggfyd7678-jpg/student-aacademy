@@ -4,62 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="تواصل مع أكاديمية الطالب للاستفسارات والمساعدة">
-    <title>اتصل بنا | أكاديمية الطالب</title>
+    <meta name="description" content="تواصل مع أكاديمية الطالب للاستفسارات والمساعدة والاقتراحات التعليمية.">
+    <title>تواصل معنا | أكاديمية الطالب</title>
+    <link rel="stylesheet" href="style.css">
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            margin: 0;
-            padding: 20px;
-            color: #222;
-        }
-
-        .container {
-            max-width: 650px;
-            margin: 50px auto;
-            background: white;
+        .contact-container {
+            max-width: 700px;
+            margin: 45px auto;
             padding: 30px;
+            background: white;
             border-radius: 15px;
-            box-shadow: 0 4px 15px #00000012;
+            box-shadow: 0 4px 18px #00000012;
         }
 
-        h1 {
-            color: #1769aa;
+        .contact-container h1 {
             text-align: center;
+            color: #1769aa;
         }
 
-        p {
+        .contact-container p {
             line-height: 1.9;
             text-align: center;
         }
 
-        label {
+        .contact-container label {
             display: block;
-            margin-top: 15px;
+            margin-top: 16px;
             font-weight: bold;
         }
 
-        input, textarea {
+        .contact-container input,
+        .contact-container textarea {
             width: 100%;
             box-sizing: border-box;
-            padding: 12px;
+            padding: 13px;
             margin-top: 7px;
             border: 1px solid #ccc;
             border-radius: 8px;
             font-size: 16px;
+            font-family: Arial, sans-serif;
         }
 
-        textarea {
-            min-height: 130px;
+        .contact-container textarea {
+            min-height: 140px;
             resize: vertical;
         }
 
-        button {
+        .contact-container button {
             width: 100%;
             margin-top: 20px;
-            padding: 13px;
+            padding: 14px;
             background: #1769aa;
             color: white;
             border: none;
@@ -68,8 +63,23 @@
             cursor: pointer;
         }
 
-        a {
+        .contact-container button:hover {
+            background: #10558e;
+        }
+
+        .email-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f0f6fc;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .email-box a {
             color: #1769aa;
+            font-weight: bold;
+            direction: ltr;
+            display: inline-block;
         }
 
         .back {
@@ -82,34 +92,74 @@
 
 <body>
 
-<div class="container">
+<header>
+    <nav class="navbar">
+        <a href="index.html" class="logo">🎓 أكاديمية الطالب</a>
+        <a href="index.html" class="back-link">العودة للرئيسية ←</a>
+    </nav>
+</header>
 
-    <h1>اتصل بنا 📩</h1>
+<main>
+    <div class="contact-container">
 
-    <p>
-        أهلًا بك في أكاديمية الطالب.
-        يسعدنا استقبال استفساراتك واقتراحاتك
-        وملاحظاتك لتحسين تجربتك التعليمية.
-    </p>
+        <h1>تواصل معنا 📩</h1>
 
-    <form id="contactForm">
+        <p>
+            أهلًا بك في أكاديمية الطالب.
+            يسعدنا استقبال استفساراتك واقتراحاتك
+            وملاحظاتك لتحسين تجربتك التعليمية.
+        </p>
 
-        <label for="name">الاسم</label>
-        <input type="text" id="name" required>
+        <form id="contactForm">
 
-        <label for="email">البريد الإلكتروني</label>
-        <input type="email" id="email" required>
+            <label for="name">الاسم</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="اكتب اسمك"
+                required
+            >
 
-        <label for="message">رسالتك</label>
-        <textarea id="message" required></textarea>
+            <label for="email">البريد الإلكتروني</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                required
+            >
 
-        <button type="submit">إرسال الرسالة</button>
+            <label for="message">رسالتك</label>
+            <textarea
+                id="message"
+                name="message"
+                placeholder="اكتب رسالتك هنا..."
+                required
+            ></textarea>
 
-    </form>
+            <button type="submit">إرسال الرسالة</button>
 
-    <a class="back" href="index.html">العودة إلى الصفحة الرئيسية</a>
+        </form>
 
-</div>
+        <div class="email-box">
+            <p>يمكنك أيضًا التواصل معنا مباشرة عبر البريد الإلكتروني:</p>
+            <a href="mailto:ggfyd7678@gmail.com">
+                ggfyd7678@gmail.com
+            </a>
+        </div>
+
+        <a class="back" href="index.html">
+            العودة إلى الصفحة الرئيسية
+        </a>
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 أكاديمية الطالب - جميع الحقوق محفوظة</p>
+    <p>التعلم استثمار في مستقبلك 💙</p>
+</footer>
 
 <script>
 document.getElementById("contactForm").addEventListener("submit", function(event) {
@@ -119,7 +169,14 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
 
-    const subject = encodeURIComponent("رسالة من موقع أكاديمية الطالب");
+    if (!name || !email || !message) {
+        alert("من فضلك املأ جميع الحقول.");
+        return;
+    }
+
+    const subject = encodeURIComponent(
+        "رسالة من موقع أكاديمية الطالب"
+    );
 
     const body = encodeURIComponent(
         "الاسم: " + name +
@@ -128,7 +185,8 @@ document.getElementById("contactForm").addEventListener("submit", function(event
     );
 
     window.location.href =
-        "mailto:ggfyd7678@gmail.com?subject=" + subject + "&body=" + body;
+        "mailto:ggfyd7678@gmail.com?subject=" +
+        subject + "&body=" + body;
 });
 </script>
 

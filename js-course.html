@@ -690,6 +690,21 @@ console.log(today.getHours());</code></pre>
         </div>
     </section>
 
+    
+    <!-- التطبيق العملي الأول: رسالة ترحيب -->
+    <section class="practice">
+        <h2>💻 التطبيق العملي الأول: رسالة ترحيب</h2>
+        <p>اكتب اسمك واضغط على الزر.</p>
+
+        <input type="text" id="userName" placeholder="اكتب اسمك هنا">
+        <button id="welcomeBtn">اعرض رسالة الترحيب</button>
+
+        <div id="welcomeResult" class="output">
+            ستظهر رسالة الترحيب هنا.
+        </div>
+    </section>
+
+    <!-- التطبيق العملي الثاني: آلة حاسبة -->
     <section class="practice">
         <h2>🧮 التطبيق العملي الثاني: آلة حاسبة</h2>
         <p>اكتب رقمين واختر العملية الحسابية.</p>
@@ -701,4 +716,53 @@ console.log(today.getHours());</code></pre>
             <button class="calc-btn" data-operation="add">جمع +</button>
             <button class="calc-btn" data-operation="subtract">طرح -</button>
             <button class="calc-btn" data-operation="multiply">ضرب ×</button>
-            <button class="calc-btn" data-operat
+            <button class="calc-btn" data-operation="divide">قسمة ÷</button>
+        </div>
+
+        <div id="calcResult" class="output">
+            النتيجة ستظهر هنا.
+        </div>
+    </section>
+
+    <!-- التطبيق العملي الثالث: العداد -->
+    <section class="practice">
+        <h2>🔢 التطبيق العملي الثالث: العداد</h2>
+        <div class="counter" id="counterValue">0</div>
+
+        <button id="increaseBtn">زيادة +</button>
+        <button id="decreaseBtn">نقصان -</button>
+        <button id="resetBtn">إعادة ضبط</button>
+    </section>
+
+    <!-- اختبارات كورس JavaScript -->
+    <section class="quiz-section" id="courseQuizzes">
+        <h2>📝 اختبارات كورس JavaScript</h2>
+
+        <p>
+            اختبر معلوماتك بعد دراسة الدروس، وأجب عن الأسئلة
+            لتعرف مستواك في JavaScript.
+        </p>
+
+        <div class="quiz-intro">
+            <h3>🎯 اختبار JavaScript الشامل</h3>
+            <p>سيتم اختيار 10 أسئلة عشوائية من بنك الأسئلة.</p>
+            <p>أجب عن جميع الأسئلة ثم اضغط على تصحيح الاختبار.</p>
+
+            <button type="button" id="startQuiz">
+                🚀 ابدأ الاختبار
+            </button>
+        </div>
+
+        <div id="quizArea"></div>
+
+        <div id="result" aria-live="polite"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>🎓 أكاديمية الطالب - تعلم وطور نفسك</p>
+</footer>
+
+</body>
+</html>
